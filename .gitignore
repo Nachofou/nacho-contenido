@@ -1,0 +1,8 @@
+# capturas, cuadros renderizados y videos finales (pesados, se regeneran)
+cap/
+frames/
+out/
+probe/
+*.mp4
+node_modules/
+.DS_Store

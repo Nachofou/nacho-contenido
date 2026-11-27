@@ -1,0 +1,197 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Chapawoods reel v2</title>
+<style>
+@font-face { font-family: CV; src: url(fonts/Caveat-700.woff2); font-weight: 700; }
+@font-face { font-family: CV; src: url(fonts/Caveat-500.woff2); font-weight: 500; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-400.woff2); font-weight: 400; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-600.woff2); font-weight: 600; }
+:root { --ink: #1f2b2e; --coral: #ff5a36; --cream: #f6ecd7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--cream); }
+.world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.world img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+#ann { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+svg.d { position: absolute; left: 0; top: 0; overflow: visible; }
+svg.d path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.note { position: absolute; font: 700 56px CV, cursive; color: var(--ink); white-space: nowrap; padding: 6px 22px 10px; }
+.note.tape { background: rgba(244,232,205,0.94); box-shadow: 0 3px 8px rgba(60,40,20,0.15); clip-path: polygon(0 6%, 3% 0, 8% 8%, 14% 1%, 100% 0, 98% 50%, 100% 100%, 90% 94%, 84% 100%, 0 100%, 2% 52%); }
+.note .c { color: var(--coral); }
+#hook { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#hook .t { position: absolute; left: 80px; font: 700 186px CV, cursive; color: var(--ink); line-height: 1; white-space: nowrap; }
+#hook .m { position: absolute; left: 96px; top: 980px; font: 600 26px JB, monospace; letter-spacing: 5px; color: rgba(31,43,46,0.7); text-transform: uppercase; }
+#veil { position: absolute; inset: 0; background: #fffaf0; opacity: 0; }
+#outro { position: absolute; inset: 0; visibility: hidden; }
+#obg { position: absolute; inset: 0; background: rgba(246,236,215,0.78); }
+#oname { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font: 700 190px CV, cursive; color: var(--ink); line-height: 1; }
+#orole { position: absolute; left: 0; width: 1080px; top: 850px; text-align: center; font: 700 74px CV, cursive; color: var(--coral); }
+#olinks { position: absolute; left: 0; width: 1080px; top: 1010px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.lk { display: flex; align-items: center; gap: 20px; font: 600 42px JB, monospace; color: var(--ink); line-height: 1; }
+.lk svg { width: 46px; height: 46px; display: block; flex: none; }
+#grain { position: absolute; inset: -128px; background-image: url(noise.png); opacity: 0.05; mix-blend-mode: multiply; pointer-events: none; }
+.cursor { position: absolute; width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="world" id="w1"><img id="imA"><img id="imB" style="opacity:0"><svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 2.9 6.7 3-1.3-2.9-6.6h6.4z" fill="#111" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><div id="ann"></div></div>
+  <div id="hook">
+    <div class="t" id="h1" style="top:420px">una web</div>
+    <div class="t" id="h2" style="top:590px">con olor a <span style="color:var(--coral)">mar</span></div>
+    <div class="m" id="hm">Chapadmalal · chapawoods.com</div>
+  </div>
+  <div id="outro">
+    <img id="oimg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;filter:blur(6px);transform:scale(1.04)">
+    <div id="obg"></div>
+    <div id="oname">Nacho Foussats</div>
+    <div id="orole">diseñador web</div>
+    <div id="olinks">
+      <div class="lk" id="ol1"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2b2e" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="#1f2b2e" stroke="none"/></svg><span>@nachofoussats</span></div>
+      <div class="lk" id="ol2"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2b2e" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span>nachofoussats.com</span></div>
+    </div>
+  </div>
+  <div id="veil"></div>
+  <div id="grain"></div>
+</div>
+<script src="data2.js"></script>
+<script>
+const $ = id => document.getElementById(id)
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+const eout = x => 1 - Math.pow(1 - x, 3)
+const lerp = (a, b, x) => a + (b - a) * x
+const FPS = 30, DUR = 29.4, CORAL = '#ff5a36', INK = '#1f2b2e', SEA = '#2c6e72'
+
+function frameAt(src, sec) { const ts = SRC[src].ts; let lo = 0, hi = ts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= sec) lo = m; else hi = m - 1 } return `cap/${src}/${String(lo).padStart(5, '0')}.jpg` }
+function scrollAt(src, sec) { const s = SRC[src].sy; if (!s) return SRC[src].syc || 0; let lo = 0, hi = s.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (s[m][0] <= sec) lo = m; else hi = m - 1 } const a = s[lo], b = s[Math.min(s.length - 1, lo + 1)]; return b[0] > a[0] ? lerp(a[1], b[1], clamp((sec - a[0]) / (b[0] - a[0]))) : a[1] }
+function mouseAt(src, sec) { const m = SRC[src].mouse || []; let last = null; for (const e of m) { if (e[0] > sec) break; last = e } return last }
+function setImg(img, url) { if (!url || img.dataset.u === url) return Promise.resolve(); img.dataset.u = url; img.src = url; return img.decode().catch(() => {}) }
+
+// ---- timeline: source per output time
+const SEG = [
+  { a: 0, b: 2.9, src: 'p_main', s0: 0.6, r: 0.0 },
+  { a: 2.9, b: 7.2, src: 'p_main', s0: 0.95, r: 1.2 },
+  { a: 7.2, b: 12.4, src: 'p_main', s0: 6.3, r: 2.1 },
+  { a: 12.4, b: 16.2, src: 'p_hover', s0: 7.0, r: 1.65 },
+  { a: 16.2, b: 20.6, src: 'p_main', s0: 17.5, r: 2.9 },
+  { a: 20.6, b: 23.4, src: 'p_cabin', s0: 3.8, r: 3.05 },
+  { a: 23.4, b: 26.2, src: 'p_main', s0: 33.0, r: 1.6 },
+]
+const segAt = t => SEG.find(s => t >= s.a && t < s.b) || SEG[SEG.length - 1]
+const srcAt = (s, t) => s.s0 + (t - s.a) * s.r
+// camera keys [t, scale, focusX, focusY]
+const CAM = [[0, 1.0, 540, 960], [2.9, 1.14, 470, 1050], [3.6, 1.0, 540, 960], [4.6, 1.0, 540, 960], [5.3, 1.7, 560, 420], [6.95, 1.7, 560, 420], [7.45, 1.12, 540, 1000],
+  [12.35, 1.12, 540, 1000], [12.4, 1.22, 560, 900], [16.15, 1.22, 560, 900], [16.2, 1.12, 540, 980], [18.0, 1.12, 540, 980], [19.0, 1.0, 540, 960], [20.55, 1.0, 540, 960],
+  [20.6, 1.1, 540, 1000], [23.35, 1.1, 540, 1000], [23.4, 1.0, 540, 960], [26.2, 1.0, 540, 960]]
+function cam(t) { for (let i = 1; i < CAM.length; i++) if (t <= CAM[i][0]) { const [ta, sa, xa, ya] = CAM[i - 1], [tb, sb, xb, yb] = CAM[i], u = eio(seg(t, ta, tb)); return [lerp(sa, sb, u), lerp(xa, xb, u), lerp(ya, yb, u)] } return CAM[CAM.length - 1].slice(1) }
+
+// ---- annotations
+// each: {t0, t1, kind:'path'|'note', space:'page'|'view', seg index, d / html, x, y, color, w}
+const A = [
+  // B: badge + map
+  { t0: 3.9, t1: 7.1, k: 'path', sp: 'page', d: 'M742,150 C760,100 870,95 885,165 C900,240 790,275 745,230 C715,200 735,140 800,120', c: CORAL, w: 7 },
+  { t0: 4.15, t1: 7.1, k: 'path', sp: 'page', d: 'M905,320 C930,290 925,250 890,240', c: INK, w: 5, head: 'M880,262 L888,238 L912,246' },
+  { t0: 4.25, t1: 7.1, k: 'note', sp: 'page', x: 842, y: 312, html: 'el sello', rot: -6, tape: 1, fs: 58 },
+  { t0: 5.45, t1: 7.1, k: 'path', sp: 'page', d: 'M405,472 C470,462 560,478 678,466', c: CORAL, w: 6 },
+  { t0: 5.75, t1: 7.1, k: 'path', sp: 'page', d: 'M330,610 C335,570 390,540 470,522', c: INK, w: 5, head: 'M448,512 L474,520 L456,540' },
+  { t0: 5.9, t1: 7.1, k: 'note', sp: 'page', x: 268, y: 600, html: 'un toque: <span class="c">mapa</span>', rot: -3, tape: 1, fs: 48 },
+  // C: casitas
+  { t0: 7.6, t1: 12.3, k: 'path', sp: 'page', d: 'M218,690 C190,700 200,1000 195,1270 C192,1285 180,1290 168,1292 C180,1295 192,1300 195,1315 C200,1600 190,1880 218,1895', c: CORAL, w: 7 },
+  { t0: 7.95, t1: 12.3, k: 'note', sp: 'page', x: 66, y: 1330, html: '5<br>casitas', rot: -6, tape: 1, fs: 62 },
+  { t0: 8.35, t1: 12.3, k: 'path', sp: 'page', d: 'M468,882 C540,874 640,890 760,878', c: CORAL, w: 6 },
+  { t0: 9.9, t1: 12.3, k: 'path', sp: 'page', d: 'M628,1660 L640,1690 L672,1694 L646,1712 L656,1744 L628,1724 L600,1744 L610,1712 L584,1694 L616,1690 Z', c: CORAL, w: 5 },
+  { t0: 10.15, t1: 12.3, k: 'note', sp: 'page', x: 640, y: 1590, html: 'la más surfera', rot: -4, tape: 1, fs: 54 },
+  // D: hover
+  { t0: 12.8, t1: 16.1, k: 'note', sp: 'view', x: 150, y: 1430, html: 'pasás el mouse… <span class="c">y se pinta</span>', rot: -3, tape: 1, fs: 60 },
+  { t0: 13.1, t1: 16.1, k: 'path', sp: 'view', d: 'M700,1420 C760,1360 760,1250 700,1180', c: INK, w: 6, head: 'M690,1206 L698,1178 L726,1190' },
+  // E: amenities + photos
+  { t0: 16.7, t1: 18.6, k: 'note', sp: 'page', x: 860, y: 2040, html: 'todo<br>incluido', rot: 5, tape: 1, fs: 56 },
+  { t0: 18.9, t1: 20.5, k: 'note', sp: 'view', x: 40, y: 330, html: 'fotos que <span class="c">pasan solas</span>', rot: -3, tape: 1, fs: 64 },
+  { t0: 19.15, t1: 20.5, k: 'path', sp: 'view', d: 'M200,430 C320,520 600,520 760,450', c: CORAL, w: 6, head: 'M732,438 L762,450 L742,476' },
+  // F: cabin gallery
+  { t0: 20.9, t1: 23.3, k: 'note', sp: 'view', x: 40, y: 260, html: 'cada casita, <span class="c">su galería</span>', rot: -3, tape: 1, fs: 64 },
+  // G: form + whatsapp
+  { t0: 24.5, t1: 26.1, k: 'path', sp: 'view', d: 'M260,1112 C330,1100 400,1118 470,1104', c: CORAL, w: 6 },
+  { t0: 24.9, t1: 26.1, k: 'note', sp: 'view', x: 520, y: 1640, html: 'o por <span class="c">WhatsApp</span>', rot: -4, tape: 1, fs: 60 },
+  { t0: 25.15, t1: 26.1, k: 'path', sp: 'view', d: 'M840,1745 C880,1790 900,1810 930,1828', c: INK, w: 5, head: 'M908,1832 L932,1830 L926,1806' },
+]
+const ann = $('ann')
+A.forEach((a, i) => {
+  if (a.k === 'path') {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'd'); s.setAttribute('width', 1080); s.setAttribute('height', 1920)
+    s.innerHTML = `<path d="${a.d}" stroke="${a.c}" stroke-width="${a.w}"/>` + (a.head ? `<path d="${a.head}" stroke="${a.c}" stroke-width="${a.w}"/>` : '')
+    ann.appendChild(s); a.el = s
+    s.querySelectorAll('path').forEach(p => { const L = p.getTotalLength(); p.dataset.l = L; p.style.strokeDasharray = L + ' ' + L; p.style.strokeDashoffset = L })
+  } else {
+    const d = document.createElement('div'); d.className = 'note' + (a.tape ? ' tape' : ''); d.innerHTML = a.html; if (a.fs) d.style.fontSize = a.fs + 'px'
+    ann.appendChild(d); a.el = d
+  }
+})
+function boil(t, k) { const f = Math.floor(t * FPS / 3), r = Math.sin(f * 12.9898 + k * 78.233) * 43758.5453; return (r - Math.floor(r)) - 0.5 }
+
+window.render = async function (t) {
+  const W = []
+  const S = segAt(t), sec = srcAt(S, t)
+  const prev = SEG[SEG.indexOf(S) - 1]
+  // crossfade 0.3s at segment starts when the source changes
+  const imA = $('imA'), imB = $('imB')
+  W.push(setImg(imA, frameAt(S.src, sec)))
+  const xf = prev && t < S.a + 0.3 && prev.src !== S.src ? 1 - seg(t, S.a, S.a + 0.3) : 0
+  if (xf > 0) { W.push(setImg(imB, frameAt(prev.src, srcAt(prev, t)))); imB.style.opacity = xf } else imB.style.opacity = 0
+  // camera
+  const [sc, fx, fy] = cam(t)
+  $('w1').style.transform = `translate(${540 - fx * sc}px, ${960 - fy * sc}px) scale(${sc})`
+  const sy = S.src === 'p_main' ? scrollAt('p_main', sec) : S.src === 'p_hover' ? 330 : 0
+  // cursor (hover segment)
+  const cur = $('cur'); cur.style.opacity = 0
+  if (S.src === 'p_hover') { const m = mouseAt('p_hover', sec); if (m) { cur.style.opacity = 1; cur.style.left = m[1] - 5 + 'px'; cur.style.top = m[2] - 3 + 'px' } }
+  // annotations
+  A.forEach((a, i) => {
+    const on = t >= a.t0 - 0.01 && t <= a.t1 + 0.35
+    a.el.style.visibility = on ? 'visible' : 'hidden'; if (!on) return
+    const out = seg(t, a.t1, a.t1 + 0.3)
+    const dy = a.sp === 'page' ? -sy : 0
+    const j = boil(t, i)
+    if (a.k === 'path') {
+      a.el.style.transform = `translate(${j * 2}px, ${dy - j * 1.5}px)`
+      a.el.querySelectorAll('path').forEach((p, k) => { const L = +p.dataset.l, st = a.t0 + k * 0.42, u = eio(seg(t, st, st + (k ? 0.18 : 0.45))); p.style.strokeDashoffset = L * (1 - u) })
+      a.el.style.opacity = 1 - out
+    } else {
+      const u = eout(seg(t, a.t0, a.t0 + 0.4))
+      a.el.style.left = a.x + 'px'; a.el.style.top = a.y + dy + 'px'
+      a.el.style.transform = `rotate(${(a.rot || 0) + j * 0.6}deg) scale(${0.85 + 0.15 * u})`
+      a.el.style.opacity = u * (1 - out)
+      a.el.style.clipPath = a.tape ? '' : `inset(0 ${(1 - u) * 100}% 0 0)`
+    }
+  })
+  // hook title: written in left to right
+  const h1 = $('h1'), h2 = $('h2'), hm = $('hm')
+  const w1 = eio(seg(t, -0.5, 0.55)), w2 = eio(seg(t, 0.15, 1.25)), w3 = eout(seg(t, 0.9, 1.4)), ho = eio(seg(t, 2.35, 2.85))
+  h1.style.clipPath = `inset(-20% ${(1 - w1) * 100}% -20% 0)`; h2.style.clipPath = `inset(-20% ${(1 - w2) * 100}% -20% 0)`
+  hm.style.opacity = w3
+  $('hook').style.opacity = 1 - ho; $('hook').style.transform = `translateY(${-ho * 120}px)`
+  $('hook').style.visibility = t < 2.9 ? 'visible' : 'hidden'
+  h1.style.translate = `${boil(t, 91) * 2}px 0`; h2.style.translate = `${boil(t, 92) * 2}px 0`
+  // outro
+  const o = $('outro'), o0 = 26.2
+  o.style.visibility = t >= o0 ? 'visible' : 'hidden'
+  if (t >= o0) {
+    W.push(setImg($('oimg'), frameAt('p_main', 37.3)))
+    const f = eio(seg(t, o0, o0 + 0.6)); o.style.opacity = f
+    const n = eout(seg(t, o0 + 0.3, o0 + 1.3)); $('oname').style.clipPath = `inset(-20% ${(1 - n) * 100}% -20% 0)`
+    const r = eout(seg(t, o0 + 0.9, o0 + 1.5)); $('orole').style.opacity = r; $('orole').style.transform = `translateY(${(1 - r) * 20}px)`
+    ;[['ol1', 1.3], ['ol2', 1.45]].forEach(([id, d]) => { const v = eout(seg(t, o0 + d, o0 + d + 0.5)); $(id).style.opacity = v; $(id).style.transform = `translateY(${(1 - v) * 18}px)` })
+  }
+  // soft light veil at the loop point
+  $('veil').style.opacity = 0.0 + 0.85 * seg(t, 29.0, 29.4)
+  $('grain').style.transform = `translate3d(${(Math.floor(t * FPS) * 37) % 128 - 64}px, ${(Math.floor(t * FPS) * 53) % 128 - 64}px, 0)`
+  await Promise.all(W)
+}
+window.ready = document.fonts.ready.then(() => Promise.all([document.fonts.load('700 40px CV'), document.fonts.load('600 20px JB')]))
+</script>
+</body>
+</html>

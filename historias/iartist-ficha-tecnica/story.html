@@ -1,0 +1,267 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Iartist stories</title>
+<style>
+@font-face { font-family: RB; src: url(fonts/Rubik-300-normal.woff2); font-weight: 300; }
+@font-face { font-family: RB; src: url(fonts/Rubik-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: RB; src: url(fonts/Rubik-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: RB; src: url(fonts/Rubik-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: RB; src: url(fonts/Rubik-800-normal.woff2); font-weight: 800; }
+@font-face { font-family: IS; src: url(fonts/InstrumentSerif-400-italic.woff2); font-style: italic; }
+@font-face { font-family: IS; src: url(fonts/InstrumentSerif-400-normal.woff2); font-style: normal; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-600-normal.woff2); font-weight: 600; }
+:root { --paper: #f4f1eb; --ink: #121212; --mute: rgba(18,18,18,0.58); --line: rgba(18,18,18,0.18); --acc: #ffd23f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: RB, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.f { position: absolute; inset: 0; overflow: hidden; background: var(--paper); display: none; }
+.abs { position: absolute; }
+.cover { position: absolute; object-fit: cover; }
+.mono { font: 600 24px JB, monospace; letter-spacing: 4px; text-transform: uppercase; }
+.hd { position: absolute; left: 72px; right: 72px; top: 236px; display: flex; justify-content: space-between; align-items: center; }
+.hd img { height: 50px; display: block; }
+.ft { position: absolute; left: 72px; right: 72px; top: 1628px; display: flex; justify-content: space-between; font: 400 22px JB; letter-spacing: 2px; color: var(--mute); }
+.big { font: 800 112px RB; line-height: 0.95; letter-spacing: -3px; }
+.ser { font: italic 400 1.2em IS, serif; letter-spacing: -1px; }
+.ln { overflow: hidden; display: block; padding: 0.04em 0.06em 0.1em 0; margin: -0.04em -0.06em -0.1em 0; }
+.ln > span { display: inline-block; will-change: transform; }
+.hl { position: relative; z-index: 0; }
+.hl::before { content: ''; position: absolute; left: -0.08em; right: -0.08em; bottom: 0.08em; height: 0.34em; background: var(--acc); z-index: -1; transform-origin: left; transform: scaleX(var(--hx, 0)); }
+.row { display: flex; align-items: center; gap: 22px; font: 400 38px RB; }
+.dot { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 60px; border: 2px solid var(--ink); font: 500 32px RB; }
+.chip.solid { background: var(--ink); color: #fff; }
+.chip.acc { background: var(--acc); border-color: var(--acc); }
+.num { font: 800 300px RB; line-height: 0.8; color: transparent; -webkit-text-stroke: 2px var(--ink); letter-spacing: -10px; }
+#grain { position: absolute; inset: -128px; background-image: url(noise.png); opacity: 0.045; mix-blend-mode: multiply; pointer-events: none; z-index: 50; }
+/* anatomy */
+.scene3d { position: absolute; left: 30px; top: 640px; width: 560px; height: 900px; perspective: 2600px; }
+.stack { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.layer { position: absolute; width: 430px; height: 600px; left: -215px; top: -300px; transform-style: preserve-3d; }
+.lab { position: absolute; left: 660px; width: 370px; }
+.lab .n { font: 600 22px JB; letter-spacing: 3px; color: var(--mute); }
+.lab .t { font: 700 40px RB; margin-top: 6px; line-height: 1.05; }
+.lab .s { font: 400 28px RB; color: var(--mute); margin-top: 8px; line-height: 1.25; }
+svg.lead { position: absolute; left: 0; top: 0; overflow: visible; }
+/* swatches */
+.sw { position: absolute; width: 214px; }
+.sw .im { width: 214px; height: 244px; background: #e7e2d8; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; }
+.sw img { height: 226px; display: block; }
+.sw .l { font: 600 22px JB; letter-spacing: 2px; text-transform: uppercase; margin-top: 14px; text-align: center; }
+/* table */
+.tb { position: absolute; left: 72px; right: 72px; font: 400 34px RB; }
+.tb .r { display: grid; grid-template-columns: 1fr 190px 190px; align-items: center; padding: 18px 0; border-bottom: 2px solid var(--line); }
+.tb .h { font: 600 22px JB; letter-spacing: 2px; text-transform: uppercase; color: var(--mute); }
+.tb .c { text-align: center; font: 700 40px RB; }
+</style>
+</head>
+<body>
+<!-- 1 HOOK -->
+<div class="f" id="f1">
+  <img class="cover" id="f1img" src="img/virgo.jpg">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 45%,rgba(0,0,0,0.78) 82%)"></div>
+  <div class="hd" style="color:#fff"><img src="img/logo_w.png"><span class="mono">01 / 07</span></div>
+  <div class="abs" id="f1t" style="left:72px;right:60px;top:1090px;color:#fff">
+    <div class="mono ln" style="opacity:.85"><span>Ficha técnica · Iartist</span></div>
+    <div class="big" style="margin-top:28px;font-size:118px"><span class="ln"><span>No es un póster.</span></span><span class="ln"><span><span class="ser hl" style="font-size:1.32em;color:#fff">Es una obra.</span></span></span></div>
+    <div class="ln" style="font:400 38px RB;margin-top:30px;opacity:.92"><span>Lo que hay detrás de cada cuadro <b id="f1arrow" style="display:inline-block">→</b></span></div>
+  </div>
+</div>
+
+<!-- 2 ANATOMY -->
+<div class="f" id="f2">
+  <div class="hd"><img src="img/logo_k.png"><span class="mono">02 / 07</span></div>
+  <div class="abs" id="f2t" style="left:72px;top:330px"><div class="big" style="font-size:104px"><span class="ln"><span>Anatomía de</span></span><span class="ln"><span><span class="ser">un cuadro</span> <span class="hl">Iartist</span></span></span></div></div>
+  <div class="scene3d"><div class="stack" id="stack">
+    <div class="layer" id="Lframe" style="background:#cfa77a;border-radius:4px;box-shadow:0 40px 80px rgba(0,0,0,.25)"><div style="position:absolute;inset:0;border:30px solid transparent;border-image:linear-gradient(135deg,#d9b689,#b98a5a 50%,#c99c6c) 1"></div><div style="position:absolute;inset:30px;background:#efe9df"></div></div>
+    <div class="layer" id="Lart" style="width:370px;height:540px;left:-185px;top:-270px;background:url(img/art.jpg) center/cover;box-shadow:0 20px 40px rgba(0,0,0,.18)"></div>
+    <div class="layer" id="Lmat" style="width:370px;height:540px;left:-185px;top:-270px;background:#fbfaf6;box-shadow:0 10px 30px rgba(0,0,0,.12);-webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);padding:44px"></div>
+    <div class="layer" id="Lglass" style="width:370px;height:540px;left:-185px;top:-270px;background:linear-gradient(125deg,rgba(255,255,255,.55) 0%,rgba(200,225,235,.25) 30%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.4) 75%,rgba(190,215,228,.2) 100%);border:2px solid rgba(160,190,205,.7)"></div>
+  </div></div>
+  <svg class="lead" id="lead" width="1080" height="1920"></svg>
+  <div class="lab" id="lb1" style="top:700px"><div class="n">01 — VIDRIO</div><div class="t">Vidrio real 2 mm</div><div class="s">Crystal clear. No acrílico.</div></div>
+  <div class="lab" id="lb2" style="top:900px"><div class="n">02 — PASPARTÚ</div><div class="t">3,5 cm por lado</div><div class="s">Opcional, sin costo extra.</div></div>
+  <div class="lab" id="lb3" style="top:1100px"><div class="n">03 — IMPRESIÓN</div><div class="t">Fine art 250 g</div><div class="s">Papel certificado FSC®.</div></div>
+  <div class="lab" id="lb4" style="top:1300px"><div class="n">04 — MARCO</div><div class="t">Madera maciza</div><div class="s">Marupá 2 × 2 cm, hecha a mano.</div></div>
+  <div class="ft"><span>IARTISTDESIGN.COM.AR</span><span>SEGUÍ →</span></div>
+</div>
+
+<!-- 3 PAPER -->
+<div class="f" id="f3"><div class="abs" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(0,0,0,0.42),rgba(0,0,0,0));z-index:1"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:950px;overflow:hidden"><img class="cover" id="f3img" src="img/w_impresa.jpg" style="left:-260px;top:0;width:1600px;height:1066px"></div>
+  <div class="hd" style="color:#fff;z-index:2"><img src="img/logo_w.png"><span class="mono">03 / 07</span></div>
+  <div class="abs num" id="f3n" style="right:44px;top:820px;-webkit-text-stroke-color:#121212;background:var(--paper);padding:0 10px">01</div>
+  <div class="abs" id="f3t" style="left:72px;top:1000px;right:72px">
+    <div class="mono ln" style="color:var(--mute)"><span>La impresión</span></div>
+    <div class="big" style="margin-top:16px;font-size:100px"><span class="ln"><span><span class="ser">Papel</span> fine art</span></span><span class="ln"><span><span class="hl">250 gramos</span></span></span></div>
+    <div id="f3rows" style="margin-top:34px;display:flex;flex-direction:column;gap:16px">
+      <div class="row"><i class="dot"></i>Definición nítida, al detalle</div>
+      <div class="row"><i class="dot"></i>Color estable y fiel</div>
+      <div class="row"><i class="dot"></i>Tonos y contrastes con presencia</div>
+    </div>
+  </div>
+  <div class="abs" id="f3chip" style="left:72px;top:1545px"><span class="chip">🌱 Papel certificado FSC®</span></div>
+</div>
+
+<!-- 4 FRAME -->
+<div class="f" id="f4"><div class="abs" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(0,0,0,0.42),rgba(0,0,0,0));z-index:1"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:860px;overflow:hidden"><img class="cover" id="f4img" src="img/w_marco.jpg" style="left:-300px;top:0;width:1600px;height:1066px"></div>
+  <div class="hd" style="color:#fff;z-index:2"><img src="img/logo_w.png"><span class="mono">04 / 07</span></div>
+  <div class="abs" id="f4t" style="left:72px;top:905px;right:72px">
+    <div class="mono ln" style="color:var(--mute)"><span>El marco</span></div>
+    <div class="big" style="margin-top:16px;font-size:96px"><span class="ln"><span>Madera maciza</span></span><span class="ln"><span>de <span class="ser hl">Marupá</span></span></span></div>
+    <div class="ln" style="font:400 36px RB;margin-top:22px;color:var(--mute)"><span>Varilla de 2 × 2 cm · trabajada a mano</span></div>
+  </div>
+  <div class="sw" id="sw1" style="left:72px;top:1345px"><div class="im"><img src="img/m_negro_c.png"></div><div class="l">Negro</div></div>
+  <div class="sw" id="sw2" style="left:304px;top:1345px"><div class="im"><img src="img/m_blanco_c.png"></div><div class="l">Blanco</div></div>
+  <div class="sw" id="sw3" style="left:536px;top:1345px"><div class="im"><img src="img/m_madera_c.png"></div><div class="l">Madera clara</div></div>
+  <div class="sw" id="sw4" style="left:768px;top:1345px"><div class="im"><img src="img/m_oscura_c.png"></div><div class="l">Madera oscura</div></div>
+</div>
+
+<!-- 5 GLASS -->
+<div class="f" id="f5"><div class="abs" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(0,0,0,0.42),rgba(0,0,0,0));z-index:1"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:890px;overflow:hidden" id="f5wrap"><img class="cover" id="f5img" src="img/w_vidrio.jpg" style="left:-200px;top:0;width:1600px;height:1066px"><div id="glare" class="abs" style="top:-200px;width:260px;height:1500px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.55),rgba(255,255,255,0));transform:rotate(22deg);mix-blend-mode:screen"></div></div>
+  <div class="hd" style="color:#fff;z-index:2"><img src="img/logo_w.png"><span class="mono">05 / 07</span></div>
+  <div class="abs" id="f5t" style="left:72px;top:935px;right:72px">
+    <div class="mono ln" style="color:var(--mute)"><span>El vidrio</span></div>
+    <div class="big" style="margin-top:16px;font-size:100px"><span class="ln"><span>Vidrio <span class="ser">real,</span></span></span><span class="ln"><span><span class="hl">no acrílico</span></span></span></div>
+    <div class="ln" style="font:400 36px RB;margin-top:22px;color:var(--mute)"><span>2 mm · Crystal Clear</span></div>
+  </div>
+  <div class="tb" id="f5tb" style="top:1290px">
+    <div class="r h"><span></span><span style="text-align:center">Vidrio</span><span style="text-align:center">Acrílico</span></div>
+    <div class="r"><span>Visual más limpia</span><span class="c">✓</span><span class="c" style="color:var(--mute)">—</span></div>
+    <div class="r"><span>Más durable</span><span class="c">✓</span><span class="c" style="color:var(--mute)">—</span></div>
+    <div class="r" style="border:0"><span>Color fiel a la obra</span><span class="c">✓</span><span class="c" style="color:var(--mute)">—</span></div>
+  </div>
+</div>
+
+<!-- 6 SIZES -->
+<div class="f" id="f6">
+  <div class="hd"><img src="img/logo_k.png"><span class="mono">06 / 07</span></div>
+  <div class="abs" id="f6t" style="left:72px;top:330px"><div class="big" style="font-size:104px"><span class="ln"><span>Elegí tu</span></span><span class="ln"><span><span class="ser hl">medida</span></span></span></div>
+    <div class="ln" style="font:400 36px RB;margin-top:18px;color:var(--mute)"><span>6 tamaños, de 20 × 30 a 70 × 100 cm</span></div></div>
+  <svg class="abs" id="sizes" width="1080" height="760" style="left:0;top:640px"></svg>
+  <div class="abs" id="f6rows" style="left:72px;top:1350px;right:72px;display:flex;flex-direction:column;gap:22px">
+    <div class="row"><i class="dot"></i>Paspartú de 3,5 cm, opcional</div>
+    <div class="row"><i class="dot"></i>Llega lista para colgar</div>
+    <div class="row"><i class="dot"></i><span><b style="font-weight:700">Solo Print:</b> viaja en tubo rígido</span></div>
+  </div>
+  <div class="ft"><span>¿OTRA MEDIDA? ESCRIBINOS</span><span>SEGUÍ →</span></div>
+</div>
+
+<!-- 7 CTA -->
+<div class="f" id="f7">
+  <img class="cover" id="f7img" src="img/s09.jpg">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0.25) 38%,rgba(0,0,0,0.86) 60%)"></div>
+  <div class="hd" style="color:#fff"><img src="img/logo_w.png"><span class="mono">07 / 07</span></div>
+  <div class="abs" id="f7t" style="left:72px;right:60px;top:800px;color:#fff">
+    <div class="big" style="font-size:112px"><span class="ln"><span>Hecho a pedido,</span></span><span class="ln"><span><span class="ser hl" style="font-size:1.3em">para vos.</span></span></span></div>
+    <div class="ln" style="font:400 34px RB;margin-top:24px;opacity:.9"><span>Cada obra se produce especialmente · 14 a 21 días hábiles</span></div>
+    <div id="f7chips" style="margin-top:36px;display:flex;flex-wrap:wrap;gap:16px">
+      <span class="chip acc" style="color:#121212">15% OFF con transferencia</span>
+      <span class="chip" style="border-color:#fff;color:#fff">3 cuotas sin interés</span>
+      <span class="chip" style="border-color:#fff;color:#fff">Envío gratis CABA y GBA*</span>
+    </div>
+    <div class="ln" style="font:400 22px JB;margin-top:18px;opacity:.7;letter-spacing:1px"><span>*En compras desde $40.000</span></div>
+  </div>
+  <div class="abs" id="f7cta" style="left:0;width:1080px;top:1475px;text-align:center;color:#fff;font:700 40px RB">Tocá el link y elegí la tuya <span id="f7ar" style="display:inline-block">↓</span></div>
+</div>
+<div id="grain"></div>
+<script>
+const $ = id => document.getElementById(id)
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+const eout = x => 1 - Math.pow(1 - x, 4)
+const lerp = (a, b, x) => a + (b - a) * x
+const DUR = [5.5, 7, 6, 6.5, 6, 7, 7]
+function reveal(el, t, tin, st = 0.08, dur = 0.6) {
+  const L = el.matches('.ln') ? [el.firstElementChild] : [...el.querySelectorAll('.ln > span')]
+  L.forEach((s, i) => { const a = eout(seg(t, tin + i * st, tin + i * st + dur)); s.style.transform = `translate3d(0, ${(1 - a) * 112}%, 0)` })
+}
+function hl(el, t, tin) { el.querySelectorAll('.hl').forEach(h => h.style.setProperty('--hx', eio(seg(t, tin, tin + 0.55)))) }
+function pop(el, t, tin, dy = 30) { const a = eout(seg(t, tin, tin + 0.55)); el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * dy}px)` }
+function kb(img, t, d, s0, s1, x0 = 0, x1 = 0) { const u = t / d; img.style.transform = `translate(${lerp(x0, x1, u)}px,0) scale(${lerp(s0, s1, u)})` }
+
+// size chart
+const SIZES = [[20, 30], [30, 45], [40, 60], [50, 70], [60, 90], [70, 100]]
+;(function () {
+  const svg = $('sizes'), k = 5.5, base = 600, x0 = 160
+  svg.innerHTML = SIZES.map(([w, h], i) => {
+    const W = w * k, H = h * k, x = x0, y = base - H
+    return `<g id="sz${i}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${i === 5 ? 'rgba(255,210,63,0.0)' : 'none'}" stroke="#121212" stroke-width="${i === 2 ? 4 : 2}" stroke-dasharray="${2 * (W + H)}" stroke-dashoffset="${2 * (W + H)}"/>
+      <text x="${x + W + 14}" y="${y + 26}" font-family="JB" font-size="22" font-weight="600" fill="#121212" opacity="0">${w}×${h}</text></g>`
+  }).join('') + `<text id="sz-note" x="${x0}" y="${base + 46}" font-family="JB" font-size="20" fill="rgba(18,18,18,.55)" letter-spacing="2" opacity="0">ESCALA REAL · CM</text>`
+})()
+
+window.render = async function (f, t) {
+  for (let i = 1; i <= 7; i++) $('f' + i).style.display = i === f ? 'block' : 'none'
+  const d = DUR[f - 1]
+  $('grain').style.transform = `translate3d(${(Math.floor(t * 30) * 37) % 128 - 64}px, ${(Math.floor(t * 30) * 53) % 128 - 64}px, 0)`
+  if (f === 1) {
+    const im = $('f1img'); im.style.left = '-350px'; im.style.top = '0px'; im.style.width = '1456px'; im.style.height = '1920px'; kb(im, t, d, 1.1, 1.0, -20, 10)
+    reveal($('f1t'), t, 0.3, 0.12, 0.7); hl($('f1t'), t, 1.3)
+    $('f1arrow').style.transform = `translateX(${Math.sin(t * 5) * 8}px)`
+  }
+  if (f === 2) {
+    reveal($('f2t'), t, 0.15, 0.1); hl($('f2t'), t, 0.9)
+    const ex = eio(seg(t, 0.7, 2.2)), rot = 'rotateX(52deg) rotateZ(-38deg)'
+    const ids = ['Lframe', 'Lart', 'Lmat', 'Lglass'], gap = 132
+    ids.forEach((id, i) => { const z = i * (8 + ex * gap); $(id).style.transform = `${rot} translateZ(${z}px)` })
+    $('stack').style.transform = `translateY(${120 - ex * 40 + Math.sin(t * 1.2) * 6}px) scale(0.86)`
+    // labels + leader lines
+    const pts = [[1, 'Lglass'], [2, 'Lmat'], [3, 'Lart'], [4, 'Lframe']]
+    let svg = ''
+    pts.forEach(([n, id], i) => {
+      const tin = 2.3 + i * 0.45, a = eout(seg(t, tin, tin + 0.5))
+      const lb = $('lb' + n); lb.style.opacity = a; lb.style.transform = `translateX(${(1 - a) * 30}px)`
+      const r = $(id).getBoundingClientRect(), cx = r.left + r.width * 0.62, cy = r.top + r.height * 0.42
+      const ly = parseFloat(lb.style.top) + 18
+      if (a > 0) svg += `<circle cx="${cx}" cy="${cy}" r="${7 * a}" fill="#121212"/><path d="M${cx},${cy} L${lerp(cx, 620, a)},${lerp(cy, ly, a)} L${lerp(cx, 645, a)},${lerp(cy, ly, a)}" stroke="#121212" stroke-width="2" fill="none"/>`
+    })
+    $('lead').innerHTML = svg
+  }
+  if (f === 3) {
+    kb($('f3img'), t, d, 1.1, 1.0, -20, 20)
+    reveal($('f3t'), t, 0.3, 0.1); hl($('f3t'), t, 1.1)
+    $('f3n').style.opacity = eout(seg(t, 0.5, 1.2)); $('f3n').style.transform = `translateY(${(1 - eout(seg(t, 0.5, 1.2))) * 60}px)`
+    ;[...$('f3rows').children].forEach((r, i) => pop(r, t, 1.5 + i * 0.25))
+    pop($('f3chip'), t, 2.5)
+  }
+  if (f === 4) {
+    kb($('f4img'), t, d, 1.12, 1.0, 20, -20)
+    reveal($('f4t'), t, 0.3, 0.1); hl($('f4t'), t, 1.2)
+    ;[1, 2, 3, 4].forEach(i => pop($('sw' + i), t, 1.6 + i * 0.18, 50))
+  }
+  if (f === 5) {
+    kb($('f5img'), t, d, 1.1, 1.0, 0, -30)
+    const g = $('glare'); g.style.left = lerp(-400, 1300, eio(seg(t, 0.6, 2.4))) + 'px'
+    reveal($('f5t'), t, 0.3, 0.1); hl($('f5t'), t, 1.1)
+    ;[...$('f5tb').children].forEach((r, i) => pop(r, t, 1.6 + i * 0.25))
+  }
+  if (f === 6) {
+    reveal($('f6t'), t, 0.15, 0.1); hl($('f6t'), t, 0.9)
+    SIZES.forEach(([w, h], i) => {
+      const g = $('sz' + i), r = g.firstElementChild, tx = g.lastElementChild, tin = 1.0 + i * 0.32
+      const L = +r.getAttribute('stroke-dasharray'); r.style.strokeDashoffset = L * (1 - eio(seg(t, tin, tin + 0.6)))
+      tx.setAttribute('opacity', eout(seg(t, tin + 0.4, tin + 0.7)))
+    })
+    $('sz-note').setAttribute('opacity', eout(seg(t, 3.2, 3.7)))
+    ;[...$('f6rows').children].forEach((r, i) => pop(r, t, 3.4 + i * 0.25))
+  }
+  if (f === 7) {
+    const im = $('f7img'); im.style.left = '-100px'; im.style.top = '0px'; im.style.width = '1280px'; im.style.height = '1920px'; kb(im, t, d, 1.0, 1.1, 10, -30)
+    reveal($('f7t'), t, 0.3, 0.12, 0.7); hl($('f7t'), t, 1.3)
+    ;[...$('f7chips').children].forEach((c, i) => pop(c, t, 1.7 + i * 0.2, 24))
+    pop($('f7cta'), t, 2.6)
+    $('f7ar').style.transform = `translateY(${Math.abs(Math.sin(t * 4)) * 14}px)`
+  }
+  await document.fonts.ready
+}
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))))
+</script>
+</body>
+</html>

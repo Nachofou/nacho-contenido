@@ -1,0 +1,278 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>iArtist blog reel</title>
+<style>
+@font-face { font-family: DD; src: url(fonts/GFSDidot-400-latin.woff2); }
+@font-face { font-family: LR; src: url(fonts/Lora-400-latin.woff2); font-weight: 400; }
+@font-face { font-family: LR; src: url(fonts/Lora-500-latin.woff2); font-weight: 500; }
+@font-face { font-family: IN; src: url(fonts/Inter-400-latin.woff2); font-weight: 400; }
+@font-face { font-family: IN; src: url(fonts/Inter-500-latin.woff2); font-weight: 500; }
+@font-face { font-family: IN; src: url(fonts/Inter-600-latin.woff2); font-weight: 600; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-400-latin.woff2); font-weight: 400; }
+@font-face { font-family: JB; src: url(fonts/JetBrainsMono-600-latin.woff2); font-weight: 600; }
+:root { --bg: #e8e8e6; --ink: #111; --mute: rgba(17,17,17,0.55); --line: rgba(17,17,17,0.16); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { color: var(--ink); font-family: IN, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+#rules { position: absolute; inset: 0; background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 135px 100%; opacity: 0.35; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.abs { position: absolute; }
+.mono { font: 600 24px JB, monospace; letter-spacing: 3px; text-transform: uppercase; }
+.dd { font-family: DD, serif; font-weight: 400; line-height: 0.98; letter-spacing: -1px; }
+.ln { overflow: hidden; display: block; padding: 0.04em 0.06em 0.12em 0; margin: -0.04em -0.06em -0.12em 0; }
+.ln > span { display: inline-block; will-change: transform; }
+.cap { position: absolute; left: 72px; top: 240px; right: 72px; }
+.cap .mono { color: var(--mute); }
+.cap .dd { font-size: 100px; margin-top: 16px; }
+/* window chrome (like the blog cards) */
+.win { position: absolute; background: #fff; border: 2px solid var(--ink); overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+.win .bar { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font: 400 20px JB; letter-spacing: 1px; background: #f6f6f4; }
+.win .bar .o { letter-spacing: 4px; font-size: 22px; }
+.win .body { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; overflow: hidden; }
+.win .body img.shot { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+/* CMS form */
+.field { display: grid; grid-template-columns: 210px 1fr; align-items: center; min-height: 92px; border-bottom: 1px dashed var(--line); padding: 0 34px; }
+.field .k { font: 600 20px JB; letter-spacing: 2px; text-transform: uppercase; color: var(--mute); }
+.field .v { font: 500 34px LR; }
+.chip { display: inline-flex; align-items: center; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 40px; font: 600 20px JB; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.chip.on { background: var(--ink); color: #fff; }
+.caret { display: inline-block; width: 3px; height: 1em; background: var(--ink); vertical-align: -0.12em; margin-left: 3px; }
+.btn { position: absolute; right: 34px; bottom: 30px; padding: 18px 34px; background: var(--ink); color: #fff; border-radius: 40px; font: 600 24px JB; letter-spacing: 3px; }
+/* table */
+.tr { display: grid; grid-template-columns: 120px 1fr 170px 160px; align-items: center; gap: 18px; height: 84px; padding: 0 22px; border-bottom: 1px solid var(--line); }
+.tr.h { height: 52px; font: 600 18px JB; letter-spacing: 2px; color: var(--mute); text-transform: uppercase; }
+.tr img { width: 108px; height: 64px; object-fit: cover; display: block; border: 1px solid var(--ink); }
+.tr .t { font: 500 28px LR; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr .c { font: 600 16px JB; letter-spacing: 1px; text-transform: uppercase; }
+.tr .a { font: 400 18px JB; color: var(--mute); }
+/* field labels */
+.tag { position: absolute; background: var(--ink); color: #fff; font: 600 22px JB; letter-spacing: 1px; padding: 8px 14px; white-space: nowrap; }
+svg.lk { position: absolute; left: 0; top: 0; overflow: visible; }
+/* toggle */
+.tog { position: absolute; width: 120px; height: 64px; border-radius: 40px; border: 3px solid var(--ink); background: #fff; }
+.tog i { position: absolute; top: 6px; left: 6px; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); }
+/* phone */
+.phone { position: absolute; border: 14px solid #111; border-radius: 64px; background: #000; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.22); }
+.phone img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+/* band wipe */
+#band { position: absolute; left: -20px; width: 1120px; height: 150px; background: var(--ink); color: #fff; overflow: hidden; z-index: 20; display: flex; align-items: center; }
+#band .mq { white-space: nowrap; font: 600 30px JB; letter-spacing: 4px; }
+/* outro */
+.lk2 { display: flex; align-items: center; gap: 20px; font: 500 42px IN; line-height: 1; }
+.lk2 svg { width: 44px; height: 44px; display: block; flex: none; }
+#grain { position: absolute; inset: -128px; background-image: url(noise.png); opacity: 0.05; mix-blend-mode: multiply; pointer-events: none; z-index: 30; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rules"></div>
+
+  <!-- S1 hook -->
+  <div class="scene" id="s1">
+    <div class="cap" id="c1"><div class="mono ln"><span>iartistblog.com · CMS</span></div><div class="dd" style="font-size:108px;margin-top:16px"><span class="ln"><span>Escribís el posteo.</span></span><span class="ln"><span>La web arma</span></span><span class="ln"><span>la página.</span></span></div></div>
+    <div class="win" id="cms">
+      <div class="bar"><span class="o">○○○</span><span>CMS / POSTEOS / NUEVO</span><span>●</span></div>
+      <div class="body" style="padding-top:10px">
+        <div class="field"><span class="k">Título</span><span class="v" id="typ"></span></div>
+        <div class="field"><span class="k">Categoría</span><span id="fv1"><span class="chip">Tech</span></span></div>
+        <div class="field"><span class="k">Autor</span><span class="v" id="fv2">Manu Lezca</span></div>
+        <div class="field"><span class="k">Fecha</span><span class="v" id="fv3">12/03/2026</span></div>
+        <div class="field"><span class="k">Lectura</span><span class="v" id="fv4">7 min</span></div>
+        <div class="field" style="min-height:190px;border:0"><span class="k">Portada</span><span id="fv5" style="position:relative;height:160px"><img src="img/mirar.jpg" style="height:160px;border:2px solid #111;display:block"></span></div>
+        <div class="btn" id="pub">PUBLICAR</div>
+      </div>
+    </div>
+    <div class="win" id="w1"><div class="bar"><span class="o">○○○</span><span>/posteos/el-arte-de-mirar-mejor</span><span>12/03/2026</span></div><div class="body"><img class="shot" id="i1"></div></div>
+  </div>
+
+  <!-- S2 collection -->
+  <div class="scene" id="s2">
+    <div class="cap" id="c2"><div class="mono ln"><span>01 / La colección</span></div><div class="dd"><span class="ln"><span>Una base de datos,</span></span><span class="ln"><span>todo el blog.</span></span></div></div>
+    <div class="win" id="tbl"><div class="bar"><span class="o">○○○</span><span>CMS / POSTEOS · 9 ÍTEMS</span><span>⌕</span></div><div class="body" id="rows"></div></div>
+    <div class="win" id="w2"><div class="bar"><span class="o">○○○</span><span>iartistblog.com</span><span>HOME</span></div><div class="body"><img class="shot" id="i2"></div></div>
+    <div class="abs mono" id="arrow2" style="left:72px;top:1420px;font-size:22px;color:var(--mute)">{posteos} → grilla de la home</div>
+  </div>
+
+  <!-- S3 template -->
+  <div class="scene" id="s3">
+    <div class="cap" id="c3"><div class="mono ln"><span>02 / Una plantilla</span></div><div class="dd"><span class="ln"><span>Un diseño,</span></span><span class="ln"><span>todas las páginas.</span></span></div></div>
+    <div class="win" id="w3"><div class="bar"><span class="o">○○○</span><span id="url3">/posteos/…</span><span id="cnt3">1/7</span></div><div class="body"><img class="shot" id="i3"></div></div>
+    <svg class="lk" id="lk3" width="1080" height="1920"></svg>
+    <div class="tag" id="tg1">{título}</div><div class="tag" id="tg2">{lectura}</div><div class="tag" id="tg3">{portada}</div><div class="tag" id="tg4">{destacado}</div>
+  </div>
+
+  <!-- S4 categories -->
+  <div class="scene" id="s4">
+    <div class="cap" id="c4"><div class="mono ln"><span>03 / Categorías</span></div><div class="dd"><span class="ln"><span>Filtros que</span></span><span class="ln"><span>se arman solos.</span></span></div></div>
+    <div class="abs" id="chips4" style="left:72px;top:560px;right:40px;display:flex;flex-wrap:wrap;gap:12px"></div>
+    <div class="win" id="w4"><div class="bar"><span class="o">○○○</span><span id="url4">/categorias/…</span><span>FILTRO</span></div><div class="body"><img class="shot" id="i4"></div></div>
+    <div class="abs mono" id="q4" style="left:72px;top:1430px;font-size:24px;letter-spacing:1px;text-transform:none"></div>
+  </div>
+
+  <!-- S5 featured -->
+  <div class="scene" id="s5">
+    <div class="cap" id="c5"><div class="mono ln"><span>04 / Destacado</span></div><div class="dd"><span class="ln"><span>Un switch y</span></span><span class="ln"><span>pasa a portada.</span></span></div></div>
+    <div class="abs" id="tg5" style="left:72px;top:560px;display:flex;align-items:center;gap:24px"><div class="tog" style="position:relative" id="tog"><i></i></div><span class="mono" style="font-size:26px;text-transform:none;letter-spacing:1px" id="tgl">destacado: false</span></div>
+    <div class="win" id="w5"><div class="bar"><span class="o">○○○</span><span>iartistblog.com</span><span>HOME</span></div><div class="body"><img class="shot" id="i5"></div></div>
+  </div>
+
+  <!-- S6 mobile -->
+  <div class="scene" id="s6">
+    <div class="cap" id="c6"><div class="mono ln"><span>05 / En el celu</span></div><div class="dd"><span class="ln"><span>Misma colección,</span></span><span class="ln"><span>en el bolsillo.</span></span></div></div>
+    <div class="phone" id="p6"><img id="i6"></div>
+  </div>
+
+  <!-- S7 outro -->
+  <div class="scene" id="s7">
+    <div class="abs mono" id="o0" style="left:0;width:1080px;top:690px;text-align:center;color:var(--mute);letter-spacing:6px">○○○</div>
+    <div class="abs dd" id="o1" style="left:0;width:1080px;top:760px;text-align:center;font-size:150px"><span class="ln"><span>Nacho Foussats</span></span></div>
+    <div class="abs mono" id="o2" style="left:0;width:1080px;top:950px;text-align:center;letter-spacing:8px">Diseñador web</div>
+    <div class="abs" id="o3" style="left:0;width:1080px;top:1060px;display:flex;flex-direction:column;align-items:center;gap:26px">
+      <div class="lk2"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="#111" stroke="none"/></svg><span>@nachofoussats</span></div>
+      <div class="lk2"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span>nachofoussats.com</span></div>
+    </div>
+  </div>
+
+  <div id="band"><div class="mq" id="mq">I.A &amp; ARTE ✦ PROCESO ✦ OPINIÓN ✦ CULTURA ✦ ARTISTAS DIGITALES ✦ I.A &amp; ARTE ✦ PROCESO ✦ OPINIÓN ✦ CULTURA ✦ ARTISTAS DIGITALES ✦ I.A &amp; ARTE ✦ PROCESO</div></div>
+  <div id="grain"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id)
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+const eout = x => 1 - Math.pow(1 - x, 4)
+const ein = x => x * x * x
+const lerp = (a, b, x) => a + (b - a) * x
+const FPS = 30, DUR = 30.0
+function frameAt(src, sec) { const ts = SRC[src].ts; let lo = 0, hi = ts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= sec) lo = m; else hi = m - 1 } return `cap/${src}/${String(lo).padStart(5, '0')}.jpg` }
+function setImg(img, url) { if (!url || img.dataset.u === url) return Promise.resolve(); img.dataset.u = url; img.src = url; return img.decode().catch(() => {}) }
+function reveal(el, t, tin, tout = 999, st = 0.08, dur = 0.55) {
+  const L = el.matches('.ln') ? [el.firstElementChild] : [...el.querySelectorAll('.ln > span')]
+  L.forEach((s, i) => { const a = eout(seg(t, tin + i * st, tin + i * st + dur)), b = ein(seg(t, tout, tout + 0.3)); s.style.transform = `translate3d(0, ${(1 - a) * 112 - b * 112}%, 0)` })
+}
+function place(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px' }
+function enter(el, t, tin, tout, dy = 120) { const a = eout(seg(t, tin, tin + 0.6)), b = ein(seg(t, tout, tout + 0.4)); el.style.opacity = clamp(a * 2) * (1 - b); el.style.transform = `translateY(${(1 - a) * dy - b * 60}px)` }
+
+// data
+const POSTS = [
+  ['mirar', 'El arte de mirar mejor', 'Tech', 'Manu Lezca'], ['productividad', 'Productividad creativa en tiempos de IA', 'I.A & Arte', 'Nacho Fou'],
+  ['transformacion', 'La transformación silenciosa de las herramientas', 'Tech', 'Nacho Fou'], ['casa', 'La casa como galería', 'Tech', 'Nacho Fou'],
+  ['podcasts', 'Cómo los podcasts cambiaron la forma en que aprendemos', 'Tech', 'Manu Lezca'], ['terminada', 'Cuándo una imagen está terminada', 'Tech', 'Nacho Fou'],
+  ['lenguaje', 'El lenguaje silencioso de las ilustraciones', 'Tech', 'Manu Lezca'], ['creadores', 'Creadores en la era digital', 'Artistas digitales', 'Nacho Fou'],
+  ['comercio', 'Cómo el comercio digital redefine el consumo', 'Tech', '—'],
+]
+$('rows').innerHTML = `<div class="tr h"><span>Portada</span><span>Título</span><span>Categoría</span><span>Autor</span></div>` + POSTS.map((p, i) => `<div class="tr" id="r${i}"><img src="img/${p[0]}.jpg"><span class="t">${p[1]}</span><span class="c">${p[2]}</span><span class="a">${p[3]}</span></div>`).join('')
+const CATS = [['i.a-arte', 'I.A & Arte'], ['proceso', 'Proceso'], ['opinión', 'Opinión'], ['cultura', 'Cultura'], ['artistas-digitales', 'Artistas digitales']]
+$('chips4').innerHTML = CATS.map((c, i) => `<span class="chip" id="ch${i}">${c[1]}</span>`).join('')
+
+// scenes + band wipes (band moves up; new scene below band)
+const SC = [['s1', 0, 3.9], ['s2', 3.9, 8.7], ['s3', 8.7, 13.9], ['s4', 13.9, 18.7], ['s5', 18.7, 22.5], ['s6', 22.5, 26.3], ['s7', 26.3, 99]]
+const WIPES = [3.9, 8.7, 13.9, 18.7, 22.5, 26.3]
+const WD = 0.6
+function bandY(t, w) { return lerp(1980, -170, eio(seg(t, w - WD / 2, w + WD / 2))) }
+
+window.render = async function (t) {
+  const W = []
+  // visibility with wipe clipping
+  SC.forEach(([id, a, b], i) => { const el = $(id); el.style.visibility = t >= a && t < b ? 'visible' : 'hidden'; el.style.clipPath = 'none' })
+  const band = $('band'); band.style.top = '3000px'
+  for (let k = 0; k < WIPES.length; k++) {
+    const w = WIPES[k]
+    if (t >= w - WD / 2 && t <= w + WD / 2) {
+      const y = bandY(t, w), old = $(SC[k][0]), nw = $(SC[k + 1][0])
+      old.style.visibility = 'visible'; nw.style.visibility = 'visible'
+      old.style.clipPath = `inset(0 0 ${Math.max(0, 1920 - y)}px 0)`; nw.style.clipPath = `inset(${Math.max(0, y + 150)}px 0 0 0)`
+      band.style.top = y + 'px'; $('mq').style.transform = `translateX(${-((t * 260) % 700)}px)`
+    }
+  }
+  $('rules').style.transform = `translateX(${-(t * 6) % 135}px)`
+  $('grain').style.transform = `translate3d(${(Math.floor(t * FPS) * 37) % 128 - 64}px, ${(Math.floor(t * FPS) * 53) % 128 - 64}px, 0)`
+
+  // S1
+  if (t < 4.3) {
+    reveal($('c1'), t, -0.5, 99, 0.08)
+    const cms = $('cms'); place(cms, 90, 690, 900, 780)
+    const title = 'El arte de mirar mejor', n = Math.floor(title.length * seg(t, 0.35, 1.45))
+    $('typ').innerHTML = title.slice(0, n) + (t < 1.9 && Math.floor(t * 3) % 2 === 0 ? '<i class="caret"></i>' : '')
+    ;['fv1', 'fv2', 'fv3', 'fv4'].forEach((id, i) => { const a = eout(seg(t, 1.35 + i * 0.1, 1.7 + i * 0.1)); $(id).style.opacity = a; $(id).style.transform = `translateX(${(1 - a) * 24}px)` })
+    const im = eout(seg(t, 1.75, 2.2)); $('fv5').style.opacity = im; $('fv5').style.transform = `translateY(${(1 - im) * -40}px) rotate(${(1 - im) * -4}deg)`
+    const pr = seg(t, 2.3, 2.55); $('pub').style.transform = `scale(${1 - Math.sin(pr * Math.PI) * 0.1})`
+    // morph: CMS card fades/shrinks, browser grows
+    const m = eio(seg(t, 2.55, 3.25))
+    cms.style.opacity = 1 - m; cms.style.transform = `scale(${1 - m * 0.08}) translateY(${-m * 40}px)`
+    const w1 = $('w1'); place(w1, lerp(150, 40, m), lerp(760, 690, m), lerp(780, 1000, m), lerp(600, 680, m)); w1.style.opacity = m
+    W.push(setImg($('i1'), frameAt('d_posts', 2.75 + Math.max(0, t - 2.55) * 1.0)))
+  }
+  // S2
+  if (t >= 3.5 && t < 9.2) {
+    reveal($('c2'), t, 4.05)
+    const tb = $('tbl'); place(tb, 60, 620, 960, 52 + 46 + 9 * 84 + 4); enter(tb, t, 3.9, 6.25)
+    POSTS.forEach((p, i) => { const a = eout(seg(t, 4.3 + i * 0.12, 4.7 + i * 0.12)); const r = $('r' + i); r.style.opacity = a; r.style.transform = `translateX(${(1 - a) * 40}px)`; r.style.background = (t > 5.6 && t < 6.2 && i === Math.floor((t - 5.6) * 15) % 9) ? 'rgba(17,17,17,0.06)' : '' })
+    const w2 = $('w2'); place(w2, 40, 720, 1000, 671); enter(w2, t, 6.35, 99, 200)
+    W.push(setImg($('i2'), frameAt('d_home', 13.2 + Math.max(0, t - 6.35) * 1.4)))
+    const a2 = eout(seg(t, 6.9, 7.4)); $('arrow2').style.opacity = a2
+  }
+  // S3 template montage
+  if (t >= 8.3 && t < 14.3) {
+    reveal($('c3'), t, 8.85)
+    const w3 = $('w3'); place(w3, 40, 720, 1000, 671); enter(w3, t, 8.7, 99, 140)
+    const marks = SRC.d_posts.marks, cut = 0.72, k = clamp(Math.floor(Math.max(0, t - 9.1) / cut), 0, marks.length - 1), loc = Math.max(0, t - 9.1) - k * cut
+    W.push(setImg($('i3'), frameAt('d_posts', marks[k][0] + 1.0 + Math.min(loc, cut) * 0.7)))
+    $('url3').textContent = '/posteos/' + decodeURIComponent(marks[k][1]).slice(0, 26) + '…'; $('cnt3').textContent = `${k + 1}/${marks.length}`
+    // tags pinned to template slots (screen coords): window x=40,y=666 content top, scale 1000/1440
+    const sc = 1000 / 1440, ox = 40, oy = 766
+    const slots = [['tg1', 720, 300, 70, 600], ['tg2', 730, 491, 840, 1480], ['tg3', 300, 650, 70, 1480], ['tg4', 1095, 735, 840, 600]]
+    let svg = ''
+    slots.forEach(([id, sx, sy, tx, ty], i) => {
+      const a = eout(seg(t, 9.4 + i * 0.25, 9.9 + i * 0.25)), el = $(id)
+      el.style.opacity = a; place(el, tx, ty)
+      const px = ox + sx * sc, py = oy + sy * sc, ex = tx + (tx > 500 ? 0 : el.offsetWidth), ey = ty + 22
+      if (a > 0) svg += `<circle cx="${px}" cy="${py}" r="${8 * a}" fill="#111" stroke="#fff" stroke-width="3"/><path d="M${px},${py} L${lerp(px, ex, a)},${lerp(py, ey, a)}" stroke="#111" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>`
+    })
+    $('lk3').innerHTML = svg
+  }
+  // S4 categories
+  if (t >= 13.5 && t < 19.1) {
+    reveal($('c4'), t, 14.05)
+    const w4 = $('w4'); place(w4, 40, 740, 1000, 671); enter(w4, t, 13.9, 99, 140)
+    const marks = SRC.d_cats.marks, cut = 0.86, k = clamp(Math.floor(Math.max(0, t - 14.3) / cut), 0, marks.length - 1), loc = Math.max(0, t - 14.3) - k * cut
+    W.push(setImg($('i4'), frameAt('d_cats', marks[k][0] + 0.5 + Math.min(loc, cut) * 0.8)))
+    $('url4').textContent = '/categorias/' + decodeURIComponent(marks[k][1])
+    CATS.forEach((c, i) => { const ch = $('ch' + i), a = eout(seg(t, 14.2 + i * 0.07, 14.6 + i * 0.07)); ch.style.opacity = a; ch.classList.toggle('on', t >= 14.3 && i === k) })
+    const q = $('q4'); q.textContent = `filtro: categoría = "${CATS[k][1]}"`; q.style.opacity = eout(seg(t, 14.6, 15.0)); place(q, 72, 1450)
+  }
+  // S5 featured
+  if (t >= 18.3 && t < 22.9) {
+    reveal($('c5'), t, 18.85)
+    const tg = $('tg5'); tg.style.opacity = eout(seg(t, 19.0, 19.4))
+    const on = eio(seg(t, 19.7, 20.0)); $('tog').firstElementChild.style.left = lerp(6, 62, on) + 'px'; $('tog').style.background = on > 0.5 ? '#111' : '#fff'; $('tog').firstElementChild.style.background = on > 0.5 ? '#fff' : '#111'
+    $('tgl').textContent = on > 0.5 ? 'destacado: true' : 'destacado: false'
+    const w5 = $('w5'); place(w5, 40, 720, 1000, 671); enter(w5, t, 18.7, 99, 140)
+    W.push(setImg($('i5'), frameAt('d_home', t < 20.1 ? 8.4 : 8.4 + (t - 20.1) * 0.9)))
+    w5.style.filter = t < 20.1 ? 'grayscale(0.6) brightness(1.03)' : 'none'
+  }
+  // S6 phone
+  if (t >= 22.1 && t < 26.7) {
+    reveal($('c6'), t, 22.65)
+    const p = $('p6'); place(p, 280, 600, 520, 1100); enter(p, t, 22.5, 99, 200)
+    W.push(setImg($('i6'), frameAt('m_home', 5.0 + Math.max(0, t - 22.5) * 4.2)))
+  }
+  // S7 outro
+  if (t >= 26.0) {
+    const o = 26.55
+    $('o0').style.opacity = eout(seg(t, o, o + 0.4))
+    reveal($('o1'), t, o + 0.1, 99, 0.1, 0.7)
+    $('o2').style.opacity = eout(seg(t, o + 0.6, o + 1.0))
+    const a = eout(seg(t, o + 0.9, o + 1.4)); $('o3').style.opacity = a; $('o3').style.transform = `translateY(${(1 - a) * 20}px)`
+  }
+  await Promise.all(W)
+}
+window.ready = document.fonts.ready.then(() => Promise.all([document.fonts.load('40px DD'), document.fonts.load('500 30px LR'), document.fonts.load('600 20px JB'), document.fonts.load('500 30px IN')]).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))))
+</script>
+</body>
+</html>

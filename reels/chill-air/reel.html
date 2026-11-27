@@ -1,0 +1,326 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Chill Air reel</title>
+<style>
+@font-face { font-family: "Exo 2"; src: url(fonts/exo2-400-normal-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Exo 2"; src: url(fonts/exo2-400-normal-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0100-024F, U+1E00-1EFF; }
+:root { --plum: #1a0f21; --green: #8cc63f; --purple: #7a2a96; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--plum); }
+body { font-family: "Exo 2", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--plum); }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+#b1 { width: 900px; height: 900px; background: radial-gradient(circle, rgba(132, 44, 160, 0.75), rgba(132, 44, 160, 0) 70%); }
+#b2 { width: 760px; height: 760px; background: radial-gradient(circle, rgba(140, 198, 63, 0.28), rgba(140, 198, 63, 0) 70%); }
+#b3 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(70, 40, 120, 0.7), rgba(70, 40, 120, 0) 70%); }
+#grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 90px 90px; }
+
+/* phone */
+#phone { position: absolute; background: #0d0b10; box-shadow: 0 50px 140px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.13) inset; overflow: hidden; }
+#pscreen { position: absolute; overflow: hidden; background: #000; }
+#pimg { position: absolute; left: 0; width: 100%; height: auto; }
+#sbar { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; z-index: 2; }
+#simg { position: absolute; left: -10%; top: -40%; width: 120%; height: auto; filter: blur(14px) saturate(1.1); }
+#sbar::after { content: ''; position: absolute; inset: 0; background: rgba(245,246,250,0.78); }
+#stime { position: absolute; z-index: 1; font-family: -apple-system, 'Exo 2', sans-serif; font-weight: 600; color: #111; }
+#sicons { position: absolute; z-index: 1; }
+#island { position: absolute; background: #000; border-radius: 40px; }
+#touch { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,0.55); box-shadow: 0 0 0 10px rgba(255,255,255,0.18); opacity: 0; }
+#tap { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.9); opacity: 0; }
+
+/* browser */
+#browser { position: absolute; border-radius: 22px; overflow: hidden; background: #f3f4f8; box-shadow: 0 50px 140px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.12); }
+#bbar { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: #e8e9ef; display: flex; align-items: center; padding-left: 22px; gap: 10px; }
+#bbar i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+#burl { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); height: 30px; width: 360px; border-radius: 9px; background: #f7f7fa; color: #7d8196; font-size: 15px; letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+#bcontent { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; overflow: hidden; }
+#bzoom { position: absolute; inset: 0; transform-origin: 96% 34%; }
+#bzoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#cursor { position: absolute; width: 30px; height: 30px; opacity: 0; }
+#click { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 3px solid rgba(46,46,61,0.8); opacity: 0; }
+
+/* text */
+.cap { position: absolute; left: 80px; top: 270px; width: 920px; }
+.ln { overflow: hidden; display: block; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ln > span { display: inline-block; will-change: transform; }
+.idx { font-size: 26px; font-weight: 600; letter-spacing: 4px; color: var(--green); }
+.idx b { display: inline-block; width: 54px; height: 2px; background: var(--green); vertical-align: middle; margin: 0 16px 4px 16px; }
+.ttl { font-size: 66px; font-weight: 300; line-height: 1.08; margin-top: 18px; letter-spacing: -0.5px; }
+.sub { font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.62); margin-top: 18px; line-height: 1.35; }
+#hookshade { position: absolute; left: 0; top: 0; width: 1080px; height: 1100px; background: linear-gradient(180deg, rgba(20,10,26,0.92) 0%, rgba(20,10,26,0.72) 38%, rgba(20,10,26,0) 100%); }
+#hook { top: 250px; }
+#hook .kick { font-size: 26px; font-weight: 600; letter-spacing: 6px; color: rgba(255,255,255,0.8); }
+#hook .big { font-size: 104px; font-weight: 300; line-height: 1.02; letter-spacing: -1.5px; margin-top: 26px; }
+#hook .big em { font-style: normal; font-weight: 700; color: var(--green); }
+
+/* outro */
+#outro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; text-align: center; }
+#outro .ln { display: block; }
+#o-kick { position: absolute; top: 330px; width: 100%; font-size: 24px; font-weight: 600; letter-spacing: 7px; color: rgba(255,255,255,0.7); }
+#o-logo { position: absolute; top: 400px; left: 50%; width: 330px; margin-left: -165px; }
+#o-logo img { width: 100%; display: block; }
+#o-rule { position: absolute; top: 620px; left: 50%; width: 120px; height: 2px; margin-left: -60px; background: rgba(255,255,255,0.35); transform-origin: center; }
+#o-by { position: absolute; top: 700px; width: 100%; font-size: 34px; font-weight: 300; color: rgba(255,255,255,0.72); }
+#o-kick, #o-logo, #o-rule, #o-by, #o-cta, #o-note { display: none !important; }
+#o-name { position: absolute; top: 790px; width: 100%; font-size: 118px; font-weight: 600; letter-spacing: -2px; line-height: 1.05; }
+#o-role { position: absolute; top: 935px; width: 100%; font-size: 30px; font-weight: 600; letter-spacing: 8px; color: var(--green); }
+#o-pills { position: absolute; top: 1050px; width: 100%; display: flex; justify-content: center; gap: 22px; }
+.pill { font-size: 32px; font-weight: 500; padding: 18px 32px; border-radius: 60px; border: 2px solid rgba(255,255,255,0.35); display: flex; align-items: center; gap: 14px; }
+.pill svg { width: 32px; height: 32px; display: block; flex: none; transform: translateY(2px); }
+.pill span { display: block; line-height: 1; transform: translateY(1px); }
+#o-cta { position: absolute; top: 1160px; width: 100%; font-size: 44px; font-weight: 300; }
+#o-cta b { font-weight: 700; color: var(--green); }
+#o-note { position: absolute; top: 1290px; width: 100%; font-size: 22px; font-weight: 400; color: rgba(255,255,255,0.42); letter-spacing: 0.5px; }
+#grain { position: absolute; inset: -128px; background-image: url(noise.png); opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
+#fade { position: absolute; inset: 0; background: var(--plum); opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+  <div id="grid"></div>
+
+  <div id="browser">
+    <div id="bbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+      <div id="burl"><svg width="13" height="15" viewBox="0 0 13 15"><rect x="1" y="6" width="11" height="8" rx="2" fill="#9a9db0"/><path d="M3.5 6V4.5a3 3 0 0 1 6 0V6" stroke="#9a9db0" stroke-width="1.6" fill="none"/></svg><span>chill air · concept</span></div>
+    </div>
+    <div id="bcontent"><div id="bzoom"><img id="bimg"><svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 2.9 6.7 3-1.3-2.9-6.6h6.4z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div id="click"></div></div></div>
+  </div>
+
+  <div id="phone"><div id="pscreen"><div id="sbar"><img id="simg"><span id="stime">9:41</span><svg id="sicons" viewBox="0 0 78 14"><g fill="#111"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6.5" width="3" height="7.5" rx="1"/><rect x="10" y="4" width="3" height="10" rx="1"/><rect x="15" y="1" width="3" height="13" rx="1"/></g><path d="M31 5.2a9 9 0 0 1 12 0l-1.5 1.6a6.8 6.8 0 0 0-9 0zM33.6 8a5.3 5.3 0 0 1 6.8 0L37 11.6z" fill="#111"/><rect x="51" y="1.5" width="23" height="11" rx="3.2" fill="none" stroke="#111" stroke-opacity="0.45" stroke-width="1.2"/><rect x="53" y="3.5" width="17" height="7" rx="1.8" fill="#111"/><rect x="75.3" y="5" width="1.7" height="4" rx="0.8" fill="#111" fill-opacity="0.45"/></svg></div><img id="pimg"><div id="touch"></div><div id="tap"></div></div><div id="island"></div></div>
+
+  <div id="hookshade"></div>
+  <div class="cap" id="hook"></div>
+  <div class="cap" id="capB"></div><div class="cap" id="capC"></div><div class="cap" id="capD"></div><div class="cap" id="capE"></div><div class="cap" id="capF"></div>
+
+  <div id="outro">
+    <div id="o-kick"></div>
+    <div id="o-logo"><img src="logo_white.png"></div>
+    <div id="o-rule"></div>
+    <div id="o-by"></div>
+    <div id="o-name"></div>
+    <div id="o-role"></div>
+    <div id="o-pills">
+      <div class="pill" id="pill1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="#fff" stroke="none"/></svg><span>@nachofoussats</span></div>
+      <div class="pill" id="pill2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span>nachofoussats.com</span></div>
+    </div>
+    <div id="o-cta"></div>
+    <div id="o-note"></div>
+  </div>
+  <div id="fade"></div>
+  <div id="grain"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') || 'en'
+const T = {
+  en: {
+    kick: 'WEB DESIGN · BUILT IN FRAMER',
+    hook: ['A website that', '<em>takes off</em>', 'when you scroll'],
+    B: ['01', ['Scroll-driven', '3D film'], 'Every scroll moves the plane'],
+    C: ['02', ['Desktop + mobile'], 'One experience, every screen'],
+    D: ['03', ['Micro-interactions'], 'Staggered menus, hovers, details'],
+    E: ['04', ['Pinned scroll', 'sequences'], 'Photo to wireframe, frame by frame'],
+    F: ['05', ['Motion in every', 'section'], 'Swipeable timeline, reveals, wipes'],
+    oKick: 'CONCEPT PROJECT', oBy: 'Designed & built in Framer by', oRole: 'WEB DESIGNER',
+    oCta: 'Want a website like this? <b>Let’s talk →</b>', oNote: 'Chill Air is a fictional airline · concept study',
+  },
+  es: {
+    kick: 'DISEÑO WEB · HECHO EN FRAMER',
+    hook: ['Una web que', '<em>despega</em>', 'cuando scrolleás'],
+    B: ['01', ['Película 3D', 'con el scroll'], 'Cada scroll mueve el avión'],
+    C: ['02', ['Desktop + mobile'], 'Una experiencia, todas las pantallas'],
+    D: ['03', ['Microinteracciones'], 'Menús escalonados, hovers, detalles'],
+    E: ['04', ['Secuencias fijas', 'al scroll'], 'De foto a wireframe, cuadro a cuadro'],
+    F: ['05', ['Movimiento en', 'cada sección'], 'Línea de tiempo deslizable, revelados'],
+    oKick: 'PROYECTO CONCEPTUAL', oBy: 'Diseñada y desarrollada en Framer por', oRole: 'DISEÑADOR WEB',
+    oCta: '¿Querés una web así? <b>Hablemos →</b>', oNote: 'Chill Air es una aerolínea ficticia · estudio conceptual',
+  },
+}[LANG]
+
+const $ = id => document.getElementById(id)
+const lines = (arr, cls) => arr.map(s => `<span class="ln ${cls || ''}"><span>${s}</span></span>`).join('')
+$('hook').innerHTML = `<div class="kick">${lines([T.kick])}</div><div class="big">${lines(T.hook)}</div>`
+for (const k of ['B', 'C', 'D', 'E', 'F']) {
+  const [i, t, s] = T[k]
+  $('cap' + k).innerHTML = `<div class="idx">${lines([i + '<b></b>' + (LANG === 'es' ? 'CHILL AIR' : 'CHILL AIR')])}</div><div class="ttl">${lines(t)}</div><div class="sub">${lines([s])}</div>`
+}
+$('o-kick').innerHTML = lines([T.oKick]); $('o-by').innerHTML = lines([T.oBy]); $('o-name').innerHTML = lines(['Nacho Foussats'])
+$('o-role').innerHTML = lines([T.oRole]); $('o-cta').innerHTML = lines([T.oCta]); $('o-note').innerHTML = lines([T.oNote])
+
+// ---------- helpers
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const eio = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+const eout = x => 1 - Math.pow(1 - x, 4)
+const ein = x => x * x * x
+const lerp = (a, b, x) => a + (b - a) * x
+function kf(t, keys) { // keys: [[t, {props}], ...] eased in-out between keys
+  if (t <= keys[0][0]) return { ...keys[0][1] }
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [ta, a] = keys[i - 1], [tb, b] = keys[i], ease = b.ease || eio
+      const x = ease(seg(t, ta, tb)), o = {}
+      for (const k in b) if (k !== 'ease') o[k] = typeof b[k] === 'number' ? lerp(a[k] ?? b[k], b[k], x) : b[k]
+      return o
+    }
+  }
+  return { ...keys[keys.length - 1][1] }
+}
+function frameAt(src, sec) {
+  const ts = SRC[src].ts
+  let lo = 0, hi = ts.length - 1
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= sec) lo = m; else hi = m - 1 }
+  return `cap/${src}/${String(lo).padStart(5, '0')}.jpg`
+}
+function mouseAt(src, sec) {
+  const m = SRC[src].mouse || []
+  let last = null, click = -99
+  for (const e of m) { if (e[0] > sec) break; if (e[1] < 0) click = e[0]; else last = e }
+  return { pos: last, sinceClick: sec - click }
+}
+// line reveal: in at tin (stagger), out at tout
+function reveal(el, t, tin, tout, stagger = 0.07, dur = 0.55) {
+  if (!el) return
+  const spans = el.querySelectorAll('.ln > span')
+  spans.forEach((s, i) => {
+    const a = eout(seg(t, tin + i * stagger, tin + i * stagger + dur))
+    const b = ein(seg(t, tout + i * 0.03, tout + i * 0.03 + 0.32))
+    const y = (1 - a) * 105 - b * 105
+    s.style.transform = `translate3d(0, ${y}%, 0)`
+  })
+  el.style.visibility = t < tin - 0.05 || t > tout + 0.6 ? 'hidden' : 'visible'
+}
+function setRect(el, r) { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px' }
+
+// ---------- geometry
+const FULL = { x: 0, y: -208, w: 1080, h: 2337, bez: 0, rad: 0, o: 1 }
+const BIG = { x: 261, y: 575, w: 558, h: 1166, bez: 18, rad: 78, o: 1 }
+const SMALL = { x: 712, y: 1010, w: 310, h: 650, bez: 10, rad: 46, o: 1 }
+const phoneKeys = [
+  [2.55, FULL], [3.45, { ...BIG, ease: eio }],
+  [9.55, BIG], [10.25, { ...SMALL }],
+  [13.95, SMALL], [14.4, { ...SMALL, x: 1140, o: 0 }],
+  [18.05, { ...BIG, y: 1960, o: 0 }], [18.65, { ...BIG, ease: eout }],
+  [27.2, BIG], [27.85, { ...BIG, x: 400, y: 780, w: 280, h: 585, bez: 9, rad: 40, o: 0 }],
+  [30.55, { x: 470, y: 820, w: 140, h: 292, bez: 5, rad: 20, o: 0 }], [30.75, { x: 450, y: 780, w: 180, h: 376, bez: 6, rad: 26, o: 1 }],
+  [31.5, { ...FULL, ease: eio }],
+]
+const BC = { x: 50, y: 575, w: 980, h: 665, o: 1, s: 1 }
+const BD = { x: 50, y: 660, w: 980, h: 665, o: 1, s: 1 }
+const browserKeys = [
+  [9.5, { ...BC, y: 1960, o: 0 }], [10.2, { ...BC, ease: eout }],
+  [14.15, BC], [14.6, BD],
+  [17.95, BD], [18.45, { ...BD, y: -760, o: 0, ease: ein }],
+]
+function phoneSource(t) {
+  if (t < 3.0) return ['m_home', 3.5 + t * 1.3]
+  if (t < 9.6) return ['m_home', 13.0 + (t - 3.0) * 2.65]
+  if (t < 14.5) return ['m_home', 30.5 + (t - 9.6) * 3.0]
+  if (t < 18.0) return null
+  if (t < 21.6) return ['m_menu_fleet', 3.0 + (t - 18.0) * 1.3]
+  if (t < 23.6) return ['m_menu_fleet', 13.6 + (t - 21.6) * 3.6]
+  if (t < 25.4) return ['m_about', 9.8 + (t - 23.6) * 3.0]
+  if (t < 28.0) return ['m_about', 19.2 + (t - 25.4) * 2.6]
+  if (t < 30.5) return null
+  return ['m_home', 3.5]
+}
+function browserSource(t) {
+  if (t < 9.4 || t > 18.5) return null
+  if (t < 14.2) return ['d_home', 29.0 + (t - 9.4) * 2.95]
+  return ['d_menu', 3.4 + (t - 14.2) * 2.0]
+}
+
+const imgCache = {}
+function setImg(img, url) {
+  if (!url) return Promise.resolve()
+  if (img.dataset.u === url) return Promise.resolve()
+  img.dataset.u = url
+  img.src = url
+  return img.decode().catch(() => {})
+}
+
+window.render = async function (t) {
+  const waits = []
+  // background
+  $('b1').style.transform = `translate3d(${-200 + Math.sin(t * 0.35) * 160}px, ${120 + Math.cos(t * 0.27) * 140}px, 0)`
+  $('b2').style.transform = `translate3d(${520 + Math.cos(t * 0.3) * 160}px, ${1180 + Math.sin(t * 0.22) * 160}px, 0)`
+  $('b3').style.transform = `translate3d(${380 + Math.sin(t * 0.2 + 1) * 200}px, ${-180 + Math.cos(t * 0.31) * 120}px, 0)`
+  $('grid').style.transform = `translate3d(0, ${-(t * 18) % 90}px, 0)`
+  $('grain').style.transform = `translate3d(${(Math.floor(t * 30) * 37) % 128 - 64}px, ${(Math.floor(t * 30) * 53) % 128 - 64}px, 0)`
+
+  // phone
+  const P = kf(t, phoneKeys), ph = $('phone')
+  setRect(ph, P); ph.style.borderRadius = P.rad + 'px'; ph.style.opacity = P.o
+  const sc = $('pscreen')
+  setRect(sc, { x: P.bez, y: P.bez, w: P.w - 2 * P.bez, h: P.h - 2 * P.bez }); sc.style.borderRadius = Math.max(0, P.rad - P.bez) + 'px'
+  const k = P.bez / 18
+  const scrW = P.w - 2 * P.bez, scrH = P.h - 2 * P.bez, sbh = scrH * 0.0557 * clamp(k * 1.25 - 0.15)
+  const sb = $('sbar'); sb.style.height = sbh + 'px'; sb.style.opacity = clamp(k * 1.4 - 0.2)
+  $('pimg').style.top = sbh + 'px'
+  const fs = scrW / 522
+  const stt = $('stime'); stt.style.fontSize = 30 * fs + 'px'; stt.style.left = 58 * fs + 'px'; stt.style.top = (sbh - 30 * fs) / 2 + 4 * fs + 'px'
+  const sic = $('sicons'); sic.style.width = 100 * fs + 'px'; sic.style.height = 18 * fs + 'px'; sic.style.right = 40 * fs + 'px'; sic.style.top = (sbh - 18 * fs) / 2 + 4 * fs + 'px'
+  const isl = $('island')
+  isl.style.opacity = clamp(k * 1.4 - 0.2); setRect(isl, { x: P.w / 2 - 62 * (P.w / 558), y: P.bez + 12 * k, w: 124 * (P.w / 558), h: 34 * (P.w / 558) })
+  ph.style.boxShadow = P.bez > 0.5 ? '' : 'none'
+  const ps = phoneSource(t)
+  if (ps) { const u = frameAt(ps[0], ps[1]); waits.push(setImg($('pimg'), u)); waits.push(setImg($('simg'), u)) }
+
+  // touch gestures on the phone screen (fractions of the screen)
+  const touch = $('touch'), tap = $('tap'), sw = P.w - 2 * P.bez, shh = P.h - 2 * P.bez
+  let tv = 0, tx = 0.5, ty = 0.5
+  const swipe = (a, b, period, horiz) => {
+    if (t < a || t > b) return
+    const u = ((t - a) % period) / period
+    tv = Math.sin(Math.PI * clamp(u * 1.15)) * 0.9
+    const m = eio(clamp(u * 1.15))
+    if (horiz) { tx = 0.78 - m * 0.5; ty = 0.48 } else { tx = 0.62; ty = 0.74 - m * 0.4 }
+  }
+  swipe(3.45, 9.4, 1.05); swipe(21.65, 23.45, 0.9); swipe(23.65, 25.3, 1.2, true); swipe(25.45, 27.1, 0.85)
+  touch.style.opacity = tv * clamp((P.bez - 4) / 10); touch.style.left = tx * sw + 'px'; touch.style.top = ty * shh + 'px'
+  touch.style.transform = `scale(${sw / 522})`
+  const taps = [[18.12, 0.905, 0.045], [20.12, 0.5, 0.27]]
+  tap.style.opacity = 0
+  for (const [tt, fx, fy] of taps) { const u = seg(t, tt, tt + 0.55); if (u > 0 && u < 1) { tap.style.opacity = (1 - u) * 0.95; tap.style.left = fx * sw + 'px'; tap.style.top = fy * shh + 'px'; tap.style.transform = `scale(${0.5 + u * 0.9})` } }
+
+  // browser
+  const B = kf(t, browserKeys), br = $('browser')
+  setRect(br, B); br.style.opacity = B.o
+  const bs = browserSource(t)
+  if (bs) waits.push(setImg($('bimg'), frameAt(bs[0], bs[1])))
+  const z = t < 15.0 ? 1 : lerp(1, 1.28, eio(seg(t, 15.0, 15.9)))
+  $('bzoom').style.transform = `scale(${z})`
+  const cur = $('cursor'), clk = $('click')
+  cur.style.opacity = 0; clk.style.opacity = 0
+  if (bs && bs[0] === 'd_menu') {
+    const m = mouseAt('d_menu', bs[1]), cw = B.w, ch = B.h - 52
+    if (m.pos) { cur.style.opacity = 1; cur.style.left = (m.pos[1] / 1440) * cw - 4 + 'px'; cur.style.top = (m.pos[2] / 900) * ch - 2 + 'px'
+      const u = clamp(m.sinceClick / 0.9); if (u < 1) { clk.style.opacity = (1 - u); clk.style.left = (m.pos[1] / 1440) * cw + 'px'; clk.style.top = (m.pos[2] / 900) * ch + 'px'; clk.style.transform = `scale(${0.4 + u})` } }
+  }
+
+  // hook
+  $('hookshade').style.opacity = 1 - eio(seg(t, 2.45, 3.1))
+  reveal($('hook'), t, -0.45, 2.5, 0.09, 0.6)
+  reveal($('capB'), t, 3.55, 9.35); reveal($('capC'), t, 10.15, 13.85); reveal($('capD'), t, 14.6, 17.85)
+  reveal($('capE'), t, 18.7, 23.25); reveal($('capF'), t, 23.75, 26.95)
+  for (const id of ['capB', 'capC', 'capD', 'capE', 'capF']) $(id).querySelectorAll('.idx b').forEach(b => { b.style.width = 54 + 'px' })
+
+  // outro
+  const o0 = 27.55, oOut = 30.45
+  reveal($('o-name'), t, o0 + 0.15, oOut, 0.07, 0.7)
+  reveal($('o-role'), t, o0 + 0.45, oOut)
+  const lg = $('o-logo'), la = eout(seg(t, o0 + 0.15, o0 + 0.85)), lb = ein(seg(t, oOut, oOut + 0.35))
+  lg.style.opacity = la * (1 - lb); lg.style.transform = `translateY(${(1 - la) * 40 - lb * 30}px) scale(${0.92 + la * 0.08})`
+  const ru = $('o-rule'); ru.style.transform = `scaleX(${eout(seg(t, o0 + 0.4, o0 + 1.1)) * (1 - lb)})`
+  ;[['pill1', 0.7], ['pill2', 0.82]].forEach(([id, d]) => { const a = eout(seg(t, o0 + d, o0 + d + 0.6)); const el = $(id); el.style.opacity = a * (1 - lb); el.style.transform = `translateY(${(1 - a) * 40}px)` })
+  $('outro').style.visibility = t > o0 - 0.1 && t < oOut + 0.8 ? 'visible' : 'hidden'
+
+  await Promise.all(waits)
+}
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))))
+</script>
+</body>
+</html>
