@@ -1,15 +1,15 @@
 # Contenido para redes — Nacho Foussats
 
-Este repo es el espacio de trabajo para **todo el contenido de redes sociales** de Nacho Foussats
-(diseñador web) y de su tienda **Iartist**: reels de presentación de webs, historias de Instagram,
-posteos para X / Threads / Instagram y su programación.
+Este repo es el espacio de trabajo para el **contenido de redes de Nacho Foussats como diseñador web**:
+mostrar sus trabajos y conseguir clientes. Reels de presentación de webs, posteos para X / Threads /
+Instagram y su programación.
+
+> El contenido de la **tienda Iartist** va en otro repo (`iartist-contenido`). **No mezclar.**
 
 ## Quién es y links
 - Nacho Foussats — diseñador web. Web: https://nachofoussats.com · Instagram: @nachofoussats
 - LinkedIn: https://www.linkedin.com/in/nachofoussats/
 - Mail de contacto: info@iartist.design
-- Tienda: Iartist — https://iartistdesign.com.ar (Tiendanube) · IG @iartist.design
-- Blog: https://iartistblog.com
 
 ## Reglas de estilo (siempre)
 - Idioma: **castellano rioplatense** (vos). Nada en inglés salvo que lo pida.
@@ -30,8 +30,7 @@ posteos para X / Threads / Instagram y su programación.
 | Chill Air (aerolínea, Framer) | reels/chill-air | violeta oscuro, blobs, mockups de celular y navegador centrados, Exo 2 |
 | Taller Los Magníficos (detailing) | reels/los-magnificos | negro + lima, Quantico, HUD de cámara (REC/TC), persiana y barrido diagonal, celular inclinado 3D |
 | Chapawoods (casitas, surf) | reels/chapawoods | web a pantalla completa (1080×1920 desktop) + anotaciones a mano (Caveat) en coral, ola como transición |
-| Iartist Blog (CMS) | reels/iartist-blog | gris editorial, Didot, ventanas "○○○", fichas/tablas de CMS, banda negra con categorías |
-| Iartist historias | historias/iartist-ficha-tecnica | blanco cálido, Rubik + Instrument Serif, subrayado amarillo, anatomía 3D del cuadro |
+| Iartist Blog (CMS, iartistblog.com) | reels/iartist-blog | gris editorial, Didot, ventanas "○○○", fichas/tablas de CMS, banda negra con categorías |
 
 ## Cómo se arma un reel (pipeline)
 1. **Explorar** la web con Playwright (probe/screenshots) y leer textos reales.
@@ -53,4 +52,4 @@ posteos para X / Threads / Instagram y su programación.
 - Cuentas personales en **X** y **Threads** (Threads = la cuenta de IG @nachofoussats) para contenido de
   diseñador web. Automatizar con el conector **Buffer** + tarea programada semanal: contenido adaptado a cada
   red, resumen semanal. DMs/comentarios/interacción con otras cuentas: a mano (reglas de las plataformas).
-- Posteos automáticos de la tienda Iartist (productos desde Tiendanube) cuando se conecte Buffer.
+- Contenido sugerido: casos de cada web (hilo por proyecto), tips de diseño/Framer, antes y después, proceso.
