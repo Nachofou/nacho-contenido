@@ -62,11 +62,11 @@ body { font-family: "Exo 2", sans-serif; color: #fff; -webkit-font-smoothing: an
 #o-logo { position: absolute; top: 400px; left: 50%; width: 330px; margin-left: -165px; }
 #o-logo img { width: 100%; display: block; }
 #o-rule { position: absolute; top: 620px; left: 50%; width: 120px; height: 2px; margin-left: -60px; background: rgba(255,255,255,0.35); transform-origin: center; }
-#o-by { position: absolute; top: 700px; width: 100%; font-size: 34px; font-weight: 300; color: rgba(255,255,255,0.72); }
-#o-kick, #o-logo, #o-rule, #o-by, #o-cta, #o-note { display: none !important; }
+#o-by { position: absolute; top: 712px; width: 100%; font-size: 40px; font-weight: 300; color: rgba(255,255,255,0.78); }
+#o-kick, #o-logo, #o-rule, #o-role, #o-cta, #o-note { display: none !important; }
 #o-name { position: absolute; top: 790px; width: 100%; font-size: 118px; font-weight: 600; letter-spacing: -2px; line-height: 1.05; }
 #o-role { position: absolute; top: 935px; width: 100%; font-size: 30px; font-weight: 600; letter-spacing: 8px; color: var(--green); }
-#o-pills { position: absolute; top: 1050px; width: 100%; display: flex; justify-content: center; gap: 22px; }
+#o-pills { position: absolute; top: 990px; width: 100%; display: flex; justify-content: center; gap: 22px; }
 .pill { font-size: 32px; font-weight: 500; padding: 18px 32px; border-radius: 60px; border: 2px solid rgba(255,255,255,0.35); display: flex; align-items: center; gap: 14px; }
 .pill svg { width: 32px; height: 32px; display: block; flex: none; transform: translateY(2px); }
 .pill span { display: block; line-height: 1; transform: translateY(1px); }
@@ -135,7 +135,7 @@ const T = {
     D: ['03', ['Microinteracciones'], 'Menús escalonados, hovers, detalles'],
     E: ['04', ['Secuencias fijas', 'al scroll'], 'De foto a wireframe, cuadro a cuadro'],
     F: ['05', ['Movimiento en', 'cada sección'], 'Línea de tiempo deslizable, revelados'],
-    oKick: 'PROYECTO CONCEPTUAL', oBy: 'Diseñada y desarrollada en Framer por', oRole: 'DISEÑADOR WEB',
+    oKick: 'PROYECTO CONCEPTUAL', oBy: 'Desarrollada y diseñada por', oRole: 'DISEÑADOR WEB',
     oCta: '¿Querés una web así? <b>Hablemos →</b>', oNote: 'Chill Air es una aerolínea ficticia · estudio conceptual',
   },
 }[LANG]
@@ -310,7 +310,8 @@ window.render = async function (t) {
 
   // outro
   const o0 = 27.55, oOut = 30.45
-  reveal($('o-name'), t, o0 + 0.15, oOut, 0.07, 0.7)
+  reveal($('o-by'), t, o0, oOut)
+  reveal($('o-name'), t, o0 + 0.2, oOut, 0.07, 0.7)
   reveal($('o-role'), t, o0 + 0.45, oOut)
   const lg = $('o-logo'), la = eout(seg(t, o0 + 0.15, o0 + 0.85)), lb = ein(seg(t, oOut, oOut + 0.35))
   lg.style.opacity = la * (1 - lb); lg.style.transform = `translateY(${(1 - la) * 40 - lb * 30}px) scale(${0.92 + la * 0.08})`
