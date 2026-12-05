@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chill Air · portada del reel</title>
+<link rel="stylesheet" href="../fonts/exo2.css">
+<style>
+:root { --plum: #1a0f21; --green: #8cc63f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--plum); }
+body { font-family: "Exo 2", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--plum); }
+
+/* luz violeta detrás del avión + un toque verde, como los blobs del reel */
+#glow1 { position: absolute; left: -160px; top: 520px; width: 1300px; height: 1000px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(132, 44, 160, 0.55), rgba(132, 44, 160, 0) 100%); filter: blur(40px); }
+#glow2 { position: absolute; left: 560px; top: 1180px; width: 700px; height: 600px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(140, 198, 63, 0.16), rgba(140, 198, 63, 0) 100%); filter: blur(40px); }
+#grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 90px 90px; background-position: 0 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 45% at 50% 52%, #000 0%, transparent 100%); }
+
+#kick { position: absolute; left: 96px; top: 318px; display: flex; align-items: center; gap: 18px;
+  font-size: 24px; font-weight: 600; letter-spacing: 7px; color: var(--green); }
+#kick i { display: block; width: 44px; height: 2px; background: var(--green); }
+#title { position: absolute; left: 88px; top: 366px; font-size: 210px; font-weight: 200; letter-spacing: -5px; line-height: 0.9; }
+#sub { position: absolute; left: 96px; top: 588px; font-size: 44px; font-weight: 300; line-height: 1.22; color: rgba(255,255,255,0.78); }
+#sub em { font-style: italic; color: #fff; }
+
+#plane { position: absolute; left: -500px; top: 760px; width: 1720px; height: auto; opacity: 0.9;
+  filter: drop-shadow(0 0 18px rgba(190, 140, 255, 0.35)); }
+#floor { position: absolute; left: 0; right: 0; top: 1338px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22) 25%, rgba(255,255,255,0.22) 75%, transparent); }
+
+#foot { position: absolute; left: 96px; right: 96px; top: 1520px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 24px; font-weight: 400; letter-spacing: 4px; color: rgba(255,255,255,0.55); }
+#foot span { display: block; line-height: 1; }
+#foot b { font-weight: 600; color: var(--green); }
+
+#grain { position: absolute; inset: 0; background-image: url(noise.png); opacity: 0.06; mix-blend-mode: overlay; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow1"></div><div id="glow2"></div><div id="grid"></div>
+  <div id="kick"><i></i>DISEÑO WEB · FRAMER</div>
+  <div id="title">Chill Air</div>
+  <div id="sub">Una web que <em>despega</em><br>cuando scrolleás</div>
+  <img id="plane" src="avion-wireframe.png" alt="">
+  <div id="floor"></div>
+  <div id="foot"><span><b>01</b> — PROYECTO CONCEPTO</span><span>NACHO FOUSSATS</span></div>
+  <div id="grain"></div>
+</div>
+</body>
+</html>
