@@ -32,6 +32,11 @@ Instagram y su programación.
 | Chapawoods (casitas, surf) | reels/chapawoods | web a pantalla completa (1080×1920 desktop) + anotaciones a mano (Caveat) en coral, ola como transición |
 | Iartist Blog (CMS, iartistblog.com) | reels/iartist-blog | gris editorial, Didot, ventanas "○○○", fichas/tablas de CMS, banda negra con categorías |
 
+## Posteos (carrusel de feed)
+| Proyecto | Carpeta | Formato |
+|---|---|---|
+| Chapawoods | posteos/chapawoods-carrusel | 8 slides 1080×1350: la web tal cual sobre negro, sin texto. Desktop (videos de scroll con mouse + fotos) y después mobile (video + fotos, pantalla con esquinas redondeadas). `scripts/capture.js <escena>` → `scripts/compose.py` |
+
 ## Cómo se arma un reel (pipeline)
 1. **Explorar** la web con Playwright (probe/screenshots) y leer textos reales.
 2. **Capturar** escenas reales del sitio publicado con CDP screencast (`scripts/capture*.js <escena>`):
