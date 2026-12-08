@@ -1,4 +1,5 @@
 cap/
 frames/
 out/
+*.log
 log_*.txt
