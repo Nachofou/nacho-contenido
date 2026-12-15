@@ -36,7 +36,7 @@ Instagram y su programación.
 | Proyecto | Carpeta | Formato |
 |---|---|---|
 | Chapawoods | posteos/chapawoods-carrusel | 8 slides 1080×1350: la web tal cual sobre negro, sin texto. Desktop (videos de scroll con mouse + fotos) y después mobile (video + fotos, pantalla con esquinas redondeadas). `scripts/capture.js <escena>` → `scripts/compose.py` |
-| Grant Legal (prototipo, grantlegal.framer.website) | posteos/grant-carrusel | 8 slides 1080×1350 con el mood del sitio: fondos de su paleta alternados (salvia, tostado, oliva, beige) + grano de papel, ventana desktop con esquinas suaves y sombra, pantalla mobile redondeada. Videos: loader + hero + Nosotros; tarjetas de soluciones apiladas; mobile con menú y cambio ES→EN (toques marcados) |
+| Grant Legal (prototipo, grantlegal.framer.website) | posteos/grant-carrusel | 9 slides 1080×1350 con el mood del sitio: fondos de su paleta alternados (salvia, tostado, oliva, beige) + grano de papel, ventana desktop con esquinas suaves y sombra, pantalla mobile redondeada. Videos: loader + hero + Nosotros; tarjetas de soluciones apiladas; mobile con menú y cambio ES→EN (toques marcados); mobile solo abriendo el menú (`v_menu`) |
 
 ## Cómo se arma un reel (pipeline)
 1. **Explorar** la web con Playwright (probe/screenshots) y leer textos reales.

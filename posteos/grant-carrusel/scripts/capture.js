@@ -63,6 +63,14 @@ const videos = {
     await smoothScroll(p, fin - 700, 7600, 'inout');
     await W8(p, 1200);
   },
+  // Mobile: solo el menú — hero quieto, abre el menú, lo deja a la vista y lo cierra
+  async v_menu(p) {
+    await p.goto(SITE + '/', { waitUntil: 'commit' });
+    await W8(p, 7000);
+    const mb = must(await menuBtn(p), 'menú');
+    await tap(p, mb); await W8(p, 4200);
+    await tap(p, mb); await W8(p, 1800);
+  },
   // Mobile: loader → hero → scroll corto → abre menú → cierra → pasa a EN
   async v_mobile(p) {
     await p.goto(SITE + '/', { waitUntil: 'commit' });
@@ -99,7 +107,7 @@ async function shots(b) {
 }
 
 (async () => {
-  const mobile = name === 'v_mobile';
+  const mobile = name === 'v_mobile' || name === 'v_menu';
   const b = await chromium.launch({ args: mobile ? ['--force-device-scale-factor=2'] : [] });
   if (name === 'shots') { await shots(b); await b.close(); return; }
   const ctx = await b.newContext(mobile ? MOB : DESK);
