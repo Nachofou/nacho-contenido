@@ -37,6 +37,7 @@ Instagram y su programación.
 |---|---|---|
 | Chapawoods | posteos/chapawoods-carrusel | 8 slides 1080×1350: la web tal cual sobre negro, sin texto. Desktop (videos de scroll con mouse + fotos) y después mobile (video + fotos, pantalla con esquinas redondeadas). `scripts/capture.js <escena>` → `scripts/compose.py` |
 | Grant Legal (prototipo, grantlegal.framer.website) | posteos/grant-carrusel | 9 slides 1080×1350 con el mood del sitio: fondos de su paleta alternados (salvia, tostado, oliva, beige) + grano de papel, ventana desktop con esquinas suaves y sombra, pantalla mobile redondeada. Videos: loader + hero + Nosotros; tarjetas de soluciones apiladas; mobile con menú y cambio ES→EN (toques marcados); mobile solo abriendo el menú (`v_menu`) |
+| SEAS Golf (viajes de golf, seasgolf.com) | posteos/seas-golf-carrusel | 8 slides 1080×1350: fondos petróleo, lima, menta (con la pelota de hoyuelos de la web) y césped cortado a rayas. Desktop: hero + salidas con filtro por país, destinos + nosotros + pasos, 2 fotos. Mobile: recorrido, menú, 2 fotos. La marca `start` de la captura define desde dónde arranca el video |
 
 ## Cómo se arma un reel (pipeline)
 1. **Explorar** la web con Playwright (probe/screenshots) y leer textos reales.

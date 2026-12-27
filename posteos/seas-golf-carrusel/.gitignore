@@ -1,0 +1,6 @@
+cap/
+frames/
+out/
+*.log
+log_*.txt
+__pycache__/
