@@ -1,10 +1,10 @@
-# Portada 1080x1350: iPhone apoyado contra una pared con los rayos y la trama de la web (Blender/Cycles, módulo bpy).
+# Portada 1080x1350: iPhone parado en un estante de madera, fondo desenfocado (Blender/Cycles, módulo bpy).
 #   python portada3d.py <pantalla.png> <salida.png> [muestras] [escala_%]
-# Pantalla: captura de 402x818 px CSS (la franja de la isla se completa arriba con el color del borde). La pared se pinta acá mismo.
+# Pantalla: captura de 402x818 px CSS (la franja de la isla se completa arriba con el color del borde). Madera: oak_veneer_01 de Poly Haven (CC0), diff/rough/nor_gl 2k en cap/tex.
 import bpy, sys, math, os
 from mathutils import Vector
 A = sys.argv[1:]; SCREEN, OUT = os.path.abspath(A[0]), os.path.abspath(A[1]); SPP = int(A[2]) if len(A) > 2 else 256; PCT = int(A[3]) if len(A) > 3 else 100
-import numpy as np
+TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cap', 'tex')
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # 1 unidad = 1 cm
 def link(o): sc.collection.objects.link(o); return o
@@ -53,45 +53,42 @@ for s, z, h in ((-1, 11.75, .62), (-1, 10.35, 1.1), (-1, 8.95, 1.1), (1, 9.85, 1
     bpy.ops.mesh.primitive_cube_add(size=1, location=(s * (PW / 2 + .015), 0, z)); o = bpy.context.object; o.scale = (.09, .3, h); bpy.ops.object.transform_apply(scale=True)
     o.data.materials.append(titanio); m = o.modifiers.new('b', 'BEVEL'); m.width = .04; m.segments = 4
 
-# el teléfono se inclina hacia atrás y toca la pared con el borde de arriba
-INC = math.radians(7); eje = link(bpy.data.objects.new('eje', None))
-for o in list(sc.collection.objects):
-    if o.type == 'MESH': o.parent = eje
-eje.rotation_euler = (-INC, 0, 0); eje.location = (0, 0, PD / 2 * math.sin(INC)); Y = PH * math.sin(INC) + PD / 2 * math.cos(INC) + .02
-
-# --- pared: rayos de historieta violetas + trama de puntos, como el inicio de la web
-def lin(h): return tuple(((c / 255 + .055) / 1.055) ** 2.4 if c > 10 else c / 3294.6 for c in bytes.fromhex(h)) + (1,)
-def pared(px=3200, lado=32.):
-    y, x = np.mgrid[0:px, 0:px].astype('f4') / px * lado; x -= lado / 2; cz = 9.2  # z crece hacia arriba (Blender guarda de abajo hacia arriba)
-    a, b, o = (np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)]) / 255 for h in ('8a2be0', '4a1791', '1d0835'))
-    g = (np.degrees(np.arctan2(y - cz, x)) + 3.5) % 15; aa = .5 + (np.abs(g - 7.5) - 3.75) * np.radians(1) * np.hypot(x, y - cz) * px / lado
-    k = np.clip(aa, 0, 1)[..., None]; im = a * k + b * (1 - k)
-    p = .62; f = np.clip((np.abs(x) - 1.5) / 7, 0, 1) * np.clip(1.15 - y / 15, 0, 1)  # puntos más grandes abajo y a los costados
-    d = np.hypot((x + p / 4) % p - p / 2, y % p - p / 2); q = np.clip((.20 * f - d) * px / lado + .5, 0, 1)[..., None] * .6
-    im = im * (1 - q) + o * q
-    t = bpy.data.images.new('pared', px, px); t.pixels.foreach_set(np.dstack([im, np.ones((px, px))]).astype('f4').ravel()); t.pack(); return t
-def plano(name, vs, m):
+# --- mueble: fondo, lateral derecho y estante
+def madera(name, tex, tint, val, rough=(.35, .75)):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; L = nt.links.new
+    def t(kind, data):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(TEX, f'{tex}_{kind}.jpg'))
+        if data: n.image.colorspace_settings.name = 'Non-Color'
+        return n
+    h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value = val; h.inputs['Saturation'].default_value = 1.05
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[7].default_value = (*tint, 1)
+    L(t('diff', 0).outputs[0], h.inputs['Color']); L(h.outputs[0], mx.inputs[6]); L(mx.outputs[2], b.inputs['Base Color'])
+    r = nt.nodes.new('ShaderNodeMapRange'); r.inputs[3].default_value, r.inputs[4].default_value = rough; L(t('rough', 1).outputs[0], r.inputs[0]); L(r.outputs[0], b.inputs['Roughness'])
+    n = nt.nodes.new('ShaderNodeNormalMap'); n.inputs[0].default_value = .7; L(t('nor_gl', 1).outputs[0], n.inputs[1]); L(n.outputs[0], b.inputs['Normal'])
+    return m
+def plano(name, vs, uvs, m):
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], [(0, 1, 2, 3)]); L = me.uv_layers.new(name='UVMap')
-    for i, u in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): L.data[i].uv = u
+    for i, u in enumerate(uvs): L.data[i].uv = u
     me.materials.append(m); return link(bpy.data.objects.new(name, me))
-mp, b = mat('pared', Roughness=.62, Specular_IOR_Level=.3); n = mp.node_tree.nodes.new('ShaderNodeTexImage'); n.image = pared(); mp.node_tree.links.new(n.outputs[0], b.inputs['Base Color'])
-plano('pared', [(-16, Y, 0), (16, Y, 0), (16, Y, 32), (-16, Y, 32)], mp)
-mm, _ = mat('mesa', Base_Color=lin('ff8c1a'), Roughness=.32, Specular_IOR_Level=.45)
-plano('mesa', [(-60, -44, 0), (60, -44, 0), (60, Y, 0), (-60, Y, 0)], mm)
+pared = madera('pared', 'oak_veneer_01', (.74, .47, .29), .60); mesa = madera('mesa', 'oak_veneer_01', (1, .84, .62), 1.30)
+Y, X, E, E2 = 10.5, 6.4, 34., 30.
+plano('fondo', [(-60, Y, 0), (X, Y, 0), (X, Y, 60), (-60, Y, 60)], [(-60 / E, 0), (X / E, 0), (X / E, 60 / E), (-60 / E, 60 / E)], pared)
+plano('lateral', [(X, Y, 0), (X, -34, 0), (X, -34, 60), (X, Y, 60)], [(.37, 0), (.37 + (Y + 34) / E, 0), (.37 + (Y + 34) / E, 60 / E), (.37, 60 / E)], pared)
+plano('estante', [(-60, -44, 0), (60, -44, 0), (60, Y, 0), (-60, Y, 0)], [(0, -60 / E2), (0, 60 / E2), ((Y + 44) / E2, 60 / E2), ((Y + 44) / E2, -60 / E2)], mesa)
 
 # --- luz
 def area(loc, to, size, e, col):
     l = bpy.data.lights.new('a', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = e; l.color = col
     o = link(bpy.data.objects.new('a', l)); o.location = loc; o.rotation_euler = (Vector(to) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
-area((-30, -34, 40), (0, 2, 6), (14, 14), 24000, (1, .97, .94))
-area((34, -40, 20), (0, 0, 7), (20, 40), 5000, (.86, .74, 1))
-area((-32, -12, 9), (0, 0, 8), (6, 30), 2600, (1, .95, .9))  # filo del marco
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.80, .70, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .30
+area((-34, -30, 46), (0, 4, 5), (30, 30), 26000, (1, .88, .74))
+area((26, -46, 26), (0, 0, 6), (16, 40), 5200, (1, .86, .74))
+area((-30, -14, 10), (0, 0, 8), (8, 34), 3800, (1, .94, .86))  # filo del marco
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (1, .88, .76, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .24
 
 # --- cámara: apenas por encima, foco en la pantalla
 cam = bpy.data.cameras.new('c'); co = link(bpy.data.objects.new('c', cam)); co.location = (-.5, -66, 12.2); alvo = Vector((.0, 0, 7.75))
 co.rotation_euler = (alvo - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 36; cam.lens = 36 * 66 / 18.3
-cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((0, -PD / 2, 7.5)) - co.location).length; cam.dof.aperture_fstop = .45; cam.clip_end = 500; sc.camera = co
+cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((0, -PD / 2, 7.5)) - co.location).length; cam.dof.aperture_fstop = .13; cam.clip_end = 500; sc.camera = co
 
 sc.render.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = SPP; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 6; c.sample_clamp_indirect = 5
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1350, PCT
