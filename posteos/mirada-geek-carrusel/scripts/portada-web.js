@@ -7,6 +7,8 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2160 / w });
   await p.goto('https://miradageekstore.com/', { waitUntil: 'load' }); await p.waitForTimeout(2000);
   await p.getByText('Entendido', { exact: true }).click({ timeout: 2500 }).catch(() => {});
+  // más margen a los costados: la grilla de Instagram (3:4) recorta 34 px de cada lado. Y sin el botón flotante.
+  await p.addStyleTag({ content: '.mg-in{width:calc(100% - 96px)!important} .btn-whatsapp,[class*=whatsapp-float],a[href*="wa.me"][class*=btn-whats],.js-btn-fixed-bottom{display:none!important}' });
   if (modo === 'vitrina') {
     const y = await p.evaluate(() => { const c = document.querySelector('.mg-case').getBoundingClientRect(); return c.y + scrollY; });
     const off = +(process.argv[6] || 250);
